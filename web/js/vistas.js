@@ -39,63 +39,136 @@
     backCalls: "Volver a convocatorias",
     backReq: "Volver a requisitos",
     convLabel: "Convocatoria",
-    s2dl: "Fecha límite",
+    s2dl: "Cierre de postulación",
     s1where: "Dónde acudir",
+    s1inicio: "Inicio de postulación",
+
+    /* estados del plazo (calculados con la fecha real) */
+    estadoAbierta: "Abierta",
+    estadoCierraHoy: "Cierra hoy",
+    estadoCerrada: "Cerrada",
+    estadoProxima: "Aún no abre",
 
     /* Inicio */
     offBadge: "Funciona sin conexión",
     heroKicker: "Su cartilla de bolsillo",
     s0titleA: "Sepa qué le piden,",
     s0titleB: "antes de salir de casa.",
-    s0lead: "Convocatorias, requisitos y cartilla para llevar en su celular. Todo claro, sin conexión y sin escribir nada.",
-    s0scan: "Escanear el código",
+    s0lead: "Convocatorias oficiales verificadas, requisitos, aviso hablado y cartilla para llevar en su celular. Sin escribir nada.",
+    s0scan: "Escanear el código QR",
+    s0scanImg: "Escanear una imagen",
     s0file: "Cargar desde un archivo",
-    s0demo: "Demostración: «Escanear el código» simula la lectura y abre el catálogo cargado; no usa la cámara.",
-    s0scanning: "Leyendo el código…",
-    s0loaded: "Código leído. Convocatoria cargada.",
-    s0howKicker: "Sin conexión y sin teclado",
+    s0scanNote: "La cámara lee el código QR de un papel o de la pantalla. Si no puede abrir la cámara, elija una imagen con el código o cargue el archivo de la convocatoria.",
+    s0scanStop: "Detener cámara",
+    scanVideoAria: "Vista de la cámara para leer el código QR",
+    scanBuscando: "Abriendo la cámara…",
+    scanApunta: "Apunte la cámara al código QR.",
+    scanDetenida: "Cámara detenida. Puede elegir una imagen o cargar un archivo.",
+    scanSinCamara: "Esta forma de abrir la página no permite usar la cámara. Use «Escanear una imagen» o «Cargar desde un archivo»; la cámara funciona al abrir la página con https o en localhost.",
+    scanPermiso: "No se dio permiso para usar la cámara. Habilítelo en el navegador o use «Escanear una imagen».",
+    scanNoCamara: "No se encontró una cámara en este dispositivo. Use «Escanear una imagen» o «Cargar desde un archivo».",
+    scanNoValido: "El código no contiene una convocatoria ni un enlace válido.",
+    scanNoConv: "La convocatoria de este código no está en el catálogo guardado.",
+    scanEnlace: "El código contiene un enlace oficial. Ábralo para revisar la convocatoria:",
+    scanDescargando: "Código leído. Descargando el catálogo en línea…",
+    scanLeyendoImagen: "Leyendo la imagen…",
+    scanImagenErr: "No se encontró un código QR legible en la imagen. Pruebe con una foto más nítida o cargue el archivo de la convocatoria.",
+    s0howKicker: "Datos oficiales del Estado peruano",
     s0how: "Cómo llega la convocatoria",
-    s0howSub: "Tres pasos, sin teclado y sin conexión.",
-    s0how1t: "Código en la convocatoria",
-    s0how1: "La agencia se lo entrega impreso. Se lee con la cámara del celular.",
-    s0how2t: "Archivo para el celular",
-    s0how2: "Si se lo enviaron, ábralo con «Cargar desde un archivo».",
+    s0howSub: "Tres pasos, sin teclado. La información sale de portales oficiales (gob.pe).",
+    s0how1t: "Código QR en la convocatoria",
+    s0how1: "La entidad imprime el código. Apunte la cámara del celular y la convocatoria se abre.",
+    s0how2t: "Imagen o archivo",
+    s0how2: "Si se lo enviaron, ábralo con «Escanear una imagen» o «Cargar desde un archivo».",
     s0how3t: "Cero teclado",
     s0how3: "No hace falta escribir letras ni números: todo se resuelve tocando.",
-    s0foot: "Todo funciona sin conexión. Lo cargado queda guardado en este celular.",
-    catTitle: "Catálogo cargado",
+    s0foot: "El catálogo se actualiza en línea desde el repositorio del proyecto. Sin conexión se muestra lo último guardado en este celular.",
+    stickerOffline: "Sin conexión",
+    heroMiniTitle: "Catálogo en el celular",
+    heroMiniFuente: "Fuente oficial",
+    heroMiniAbiertas: "Plazos abiertos",
+    catTitle: "Catálogo en este celular",
     catVersion: "Versión {v}",
     catConvs: "{n} convocatorias",
-    catExample: "Catálogo de ejemplo",
-    catImported: "Catálogo importado",
-    catImportOk: "Catálogo importado: {n} convocatorias.",
+    catOficial: "Datos oficiales",
+    catRed: "Actualizado en línea",
+    catArchivo: "Cargado desde archivo",
+    catImportOk: "Catálogo cargado: {n} convocatorias.",
+    catScanOk: "Código leído. Catálogo cargado: {n} convocatorias.",
+    catScanUpd: "Código leído. Catálogo actualizado: {n} convocatorias.",
+    catScanSame: "Código leído. Catálogo al día: {n} convocatorias.",
     importErr: "El archivo no contiene un catálogo válido.",
+    fileEmpty: "El archivo está vacío.",
+    fileBig: "El archivo ocupa más de 512 KB. Use un catálogo más liviano.",
     s0view: "Ver convocatorias",
 
+    /* Actualización en línea */
+    updateBtn: "Buscar actualización en línea",
+    btnUpdate: "Buscar actualización en línea",
+    updNever: "Aún no se revisó en línea en esta apertura.",
+    updChecking: "Revisando en línea…",
+    updOk: "Catálogo actualizado: versión {v} · {n} convocatorias",
+    updSame: "Al día: versión {v}",
+    updOffline: "Sin conexión. Se muestra el catálogo guardado en este celular.",
+    updError: "No se pudo actualizar en línea ({motivo}). Se mantiene el catálogo guardado.",
+    updSaved: "Última actualización en línea: {fecha}.",
+
+    /* Instalación como aplicación */
+    instTitle: "Instalar la aplicación",
+    instInstalled: "Aplicación instalada en este dispositivo. Se abre desde su propia pantalla.",
+    instBtn: "Instalar aplicación",
+    instHow: "Su navegador permite instalarla: pulse el botón y confirme.",
+    instMenu: "Para instalarla, abra el menú del navegador y elija «Instalar aplicación» o «Agregar a la pantalla de inicio».",
+    instFile: "Para instalarla y usarla sin conexión, abra esta página desde una dirección https o en localhost. Abierta como archivo, funciona como página web.",
+    instHttp: "Para instalarla y usar el modo sin conexión, abra esta página con https o en localhost.",
+    swActivo: "Funciona sin conexión (service worker activo).",
+    swInactivo: "El modo sin conexión automático necesita https o localhost.",
+    instOk: "Aplicación instalada.",
+    instCancel: "No se instaló. Puede intentarlo de nuevo desde el menú del navegador.",
+    instErr: "No se pudo abrir la instalación. Use el menú del navegador.",
+
+    /* Señal y compartir */
+    onlineOk: "Conexión recuperada.",
+    offlineOk: "Sin conexión. Sus datos guardados siguen disponibles.",
+    shareTitle: "Compartir mi avance",
+    btnShare: "Compartir mi avance",
+    btnDownload: "Descargar mi avance (.txt)",
+    shareNote: "Se abre la hoja de compartir de su dispositivo; si no está disponible, se copia el resumen o se descarga un archivo de texto. La aplicación no envía datos a ningún servidor.",
+    shareOk: "Avance compartido.",
+    copyOk: "Avance copiado al portapapeles.",
+    downloadOk: "Avance descargado como archivo de texto.",
+    shareErr: "No se pudo compartir el avance en este navegador.",
+
     /* Créditos */
-    credTitle: "Demostración académica",
-    credSchool: "Interacción Humano-Computador · Universidad Nacional del Altiplano, Puno.",
+    credTitle: "Trabajo académico",
+    credSchool: "Interacción Humano-Computador · Universidad Nacional del Altiplano, Puno, 2026.",
     credTeam: "Equipo: Ramos Castillo Jefry Edinson · Chambilla Chipana Hernan · Zapana Ccari Samuel Antony.",
     credTeacher: "Docente: Ruelas Acero Donia Alizandra.",
-    credSim: "La señal, el envío a la agencia y el escaneo de código son simulados.",
+    credData: "Las cuatro convocatorias provienen de páginas oficiales del Estado peruano (gob.pe), verificadas al 17 de diciembre de 2026; cada una indica su fuente y su norma.",
+    credTech: "Funciona sin conexión mediante tecnología PWA (service worker) al abrirse por https o en localhost.",
     credFont: "Tipografías Bricolage Grotesque y Manrope (SIL Open Font License) e iconos SVG propios.",
     credPhotos: "Fotos ilustrativas con licencia libre:",
-    credPhotosNota: "No corresponden a las convocatorias ficticias; se recortaron y ajustaron para la web.",
+    credPhotosNota: "Son fotos de campo recortadas y ajustadas para la web; no corresponden a las convocatorias del catálogo.",
     fotoAvance: "Campo de quinua en Perú. Foto: Crops for the Future (CC BY-SA 3.0).",
     fotoAgencia: "Agricultores golpeando quinua camino a Puno. Foto: Michael Hermann (CC BY-SA 3.0).",
 
     /* Convocatorias */
     s1kicker: "Catálogo en este celular",
-    s1: "Convocatorias vigentes",
-    s1hint: "Elija una convocatoria para revisar qué le piden. La etiqueta indica si ya tiene todo.",
-    s1footer: "Mostrando lo último guardado en este celular.",
-    signalNote: "Sin señal. Se muestra lo último guardado en el celular.",
+    s1: "Convocatorias",
+    s1hint: "Elija una convocatoria para revisar qué le piden. El estado del plazo se calcula con la fecha de hoy.",
+    s1footer: "Datos verificados en portales oficiales del Estado peruano. Cada tarjeta enlaza a su fuente.",
+    signalNote: "Sin conexión. Se muestra el catálogo guardado en este celular.",
     chipComplete: "Requisitos completos",
     chipMissingOne: "Falta 1 requisito",
     chipMissingMany: "Faltan {n} requisitos",
     btnMark: "Marcar requisitos",
     btnListen: "Escuchar aviso",
-    s0more: "Cargar otra convocatoria",
+    s0more: "Volver al inicio",
+    fuenteVer: "Ver fuente oficial",
+    datosTitle: "Datos y fuentes oficiales",
+    montoLabel: "Monto",
+    refLabel: "Referencia",
+    fuentesTitle: "Fuentes oficiales",
 
     /* Requisitos */
     s2kicker: "Detalle de la convocatoria",
@@ -106,13 +179,13 @@
     resumenOk: "Requisitos completos",
     resumenFaltaUno: "Le falta 1 requisito",
     resumenFaltaVarios: "Le faltan {n} requisitos",
-    resumenSubOk: "Ya tiene todo para presentarse en la agencia.",
+    resumenSubOk: "Ya tiene todo para presentarse ante la entidad.",
     resumenCuenta: "{ok} de {total} OK",
     faltaUnoPrefijo: "Falta:",
     faltaVariosPrefijo: "Faltan:",
     btnListenList: "Escuchar la lista",
     btnCartilla: "Ver la cartilla",
-    s2note: "Su marca es solo una ayuda para usted; la agencia revisa los documentos originales.",
+    s2note: "Su marca es solo una ayuda para usted; la entidad revisa los documentos originales.",
 
     /* Escuchar */
     s3kicker: "Aviso y lista en voz alta",
@@ -129,8 +202,8 @@
     s3transSub: "Se resalta el párrafo que se está leyendo.",
     s3Leyendo: "Leyendo ahora",
     s3progreso: "Avance de la lectura",
-    s3sim: "Demostración: se lee el texto en castellano con la voz del dispositivo. Aún no hay grabación revisada en quechua ni aimara.",
-    s3note: "La grabación final se hará con voz humana en dos tandas, una en quechua y otra en aimara, revisadas por un hablante nativo.",
+    s3sim: "La lectura usa la voz en castellano instalada en este dispositivo. No hay grabaciones de audio.",
+    s3note: "Los textos están en castellano; la versión en quechua y aimara está pendiente de revisión con hablantes nativos.",
     s3EstadoPlay: "Reproduciendo la lectura.",
     s3EstadoPause: "Lectura en pausa.",
     s3EstadoEnd: "Lectura terminada.",
@@ -138,38 +211,41 @@
     /* Cartilla */
     s4kicker: "Para llevar en papel",
     s4t: "Cartilla para imprimir",
-    s4lead: "Esta hoja sale del mismo listado. Márquela a lápiz y llévela a la oficina.",
+    s4lead: "Esta hoja sale del mismo listado. Márquela a lápiz y llévela a la entidad.",
     s4assoc: "Asistencia Agropecuaria · I27",
     s4sheetTitle: "Cartilla de requisitos",
     s4sheetSub: "Requisitos de la convocatoria",
-    s4num: "Convocatoria N.º {n}",
+    s4num: "Convocatoria {n}",
     s4markAtHome: "Marque a mano lo que ya tiene.",
     s4print: "Imprimir o guardar la hoja",
     s4printHint: "Solo se imprime la hoja, sin botones ni menús del celular.",
-    s4sede: "Sede:",
-    s4contact: "AGRO RURAL — Dirección Zonal Puno. Atiende el técnico de campo.",
-    s4dl: "Fecha límite",
+    s4sede: "Dónde acudir:",
+    s4entidad: "Entidad:",
+    s4inicio: "Inicio de postulación",
+    s4monto: "Monto",
+    s4fuente: "Fuente oficial:",
+    s4dl: "Cierre de postulación",
     s4preview: "Vista previa de la hoja",
     s4langNote: "La hoja imprimible está en castellano; su versión en quechua y aimara está pendiente de revisión.",
     s4includes: "Su hoja incluye",
     s4inc1: "Requisitos numerados",
     s4inc2: "Casillas para marcar a mano",
-    s4inc3: "Fecha límite y dónde acudir",
-    s4inc4: "Sede de la agencia",
+    s4inc3: "Fecha de cierre y dónde acudir",
+    s4inc4: "Entidad, monto y fuente oficial",
 
     /* Mi avance */
     s5kicker: "Guardado en este celular",
     s5t: "Mi avance",
-    s5saved: "Su avance está guardado en este celular. Aunque no haya señal.",
-    s5savedSub: "No hace falta apretar «Guardar»: cada marca queda registrada al instante.",
+    s5saved: "Su avance está guardado en este celular.",
+    s5savedSub: "Aunque no haya señal, sus marcas siguen aquí. No hace falta apretar «Guardar».",
     s5noTrip: "Ya no tiene que viajar a la ciudad solo para preguntar qué le falta.",
     s5list: "Lo que ya marcó",
     s5empty: "Todavía no marcó ningún requisito.",
     s5emptySub: "Entre a una convocatoria y toque los requisitos que ya tiene. Aquí verá su avance.",
-    s5with: "Enviado a la agencia",
-    s5withSub: "En esta demostración el envío es simulado; su avance sigue guardado en este celular.",
-    s5without: "Sin señal. Nada se pierde.",
-    s5withoutSub: "Su avance sigue guardado aquí. En esta demostración, el envío se simula al volver la señal.",
+    s5with: "Con conexión",
+    s5withSub: "La página está en línea. Sus marcas siguen guardadas en este celular.",
+    s5without: "Sin conexión. Nada se pierde.",
+    s5withoutSub: "Sus marcas y el catálogo guardado siguen disponibles en este celular.",
     s5statOk: "Requisitos marcados",
     s5statFalta: "Por completar",
     s5statListas: "Convocatorias listas",
@@ -180,38 +256,35 @@
     s5btnComplete: "Completar",
     s5btnStart: "Marcar requisitos",
     s5noMarksHere: "Aún no marcó ninguno de esta convocatoria.",
-    demo: "Controles de demostración",
-    demoTag: "Solo para la exposición",
-    demoHint: "Sirven para mostrar en clase cómo cambia el avance sin conexión. No son funciones reales de envío.",
-    demoToWithout: "Simular sin señal",
-    demoToWith: "Simular con señal",
-    demoReset: "Borrar las marcas",
-    demoResetCat: "Restablecer catálogo de ejemplo",
-    demoResetOk: "Marcas borradas. Quedan los valores iniciales de ejemplo.",
-    demoCatOk: "Catálogo de ejemplo restablecido.",
-    demoConOk: "Con señal (demostración).",
+    toolsKicker: "En línea",
+    toolsTitle: "Catálogo y respaldo",
 
     /* Vista de la agencia */
-    s6kicker: "Panel del técnico de campo",
+    s6kicker: "Catálogo publicado",
     s6t: "Vista de la agencia",
-    s6lead: "Lo que está publicado y la bitácora de cambios. Es una vista de solo lectura.",
+    s6lead: "Ficha del catálogo publicado en este celular y registro local de cambios. Es una vista de solo lectura.",
     s6readonly: "Solo lectura",
-    s6pub: "Convocatoria publicada",
-    s6entity: "Entidad",
-    s6ver: "Versión publicada",
+    s6pub: "Datos publicados",
+    s6ver: "Versión del catálogo",
     s6origen: "Origen del catálogo",
-    s6generado: "Generado",
+    s6generado: "Fecha de verificación",
     s6convs: "Convocatorias en el catálogo",
-    s6log: "Bitácora de publicaciones",
+    s6actualizado: "Última actualización en línea",
+    s6nunca: "Sin actualización en línea",
+    s6lista: "Convocatorias y fuentes",
+    s6log: "Bitácora de este dispositivo",
     s6emptyLog: "Sin actividad registrada todavía.",
-    s6demoNote: "Los registros de esta bitácora son de demostración y se guardan solo en este celular.",
-    logPublicada: "Publicación registrada",
-    logImport: "Catálogo importado",
-    logScan: "Convocatoria cargada por escaneo",
-    logAvance: "Avance actualizado (demostración)",
-    logSync: "Avance sincronizado (demostración)",
-    logReset: "Marcas borradas en este celular",
-    logResetCat: "Catálogo de ejemplo restablecido"
+    s6logNote: "Esta bitácora guarda solo lo ocurrido en este celular (máximo 12 eventos). No se envía a ninguna entidad.",
+    logImport: "Catálogo cargado desde archivo",
+    logScan: "Código QR leído",
+    logCatalogo: "Catálogo actualizado en línea",
+    logAvance: "Avance guardado en este celular",
+    logOnline: "Conexión recuperada",
+    logOffline: "Sin conexión",
+    logCompartir: "Avance compartido",
+    logCopiar: "Avance copiado al portapapeles",
+    logDescarga: "Avance descargado (.txt)",
+    logActividad: "Actividad en este dispositivo"
   };
 
   function tablaPendiente() {
@@ -265,6 +338,10 @@
       I27.escapar(T.es.pendLegend) + '">¹</sup>';
   };
 
+  function idUrl(id) {
+    return encodeURIComponent(String(id));
+  }
+
   /** Etiqueta de estado de una convocatoria, calculada a partir de las marcas. */
   I27.chipConv = function (conv, hechos, total) {
     const falta = Math.max(0, total - hechos);
@@ -307,14 +384,99 @@
     host.innerHTML = resumenHTML(conv, m);
   };
 
-  /** Hoja imprimible: es el documento para la oficina, siempre en castellano. */
-  function hojaHTML(conv, cat) {
+  /* ======================================================================
+     PIEZAS COMPARTIDAS
+     ====================================================================== */
+  const CLASES_ESTADO = { abierta: "estado--abierta", "cierra-hoy": "estado--hoy", cerrada: "estado--cerrada", proxima: "estado--proxima" };
+  const CLAVES_ESTADO = { abierta: "estadoAbierta", "cierra-hoy": "estadoCierraHoy", cerrada: "estadoCerrada", proxima: "estadoProxima" };
+  const ICONOS_ESTADO = { abierta: "check-cuadro", "cierra-hoy": "reloj", cerrada: "candado", proxima: "calendario" };
+
+  function estadoPill(conv) {
+    const est = I27.estadoConv(conv);
+    return '<span class="estado ' + CLASES_ESTADO[est] + '">' + I27.ico(ICONOS_ESTADO[est]) + '<span>' + I27.html(CLAVES_ESTADO[est]) + '</span></span>';
+  }
+
+  function pillCatalogo(cat) {
+    if (cat.origen === "red") {
+      return '<span class="pill pill-red">' + I27.ico("actualizar") + I27.html("catRed") + '</span>';
+    }
+    if (cat.origen === "archivo") {
+      return '<span class="pill pill-archivo">' + I27.ico("archivo") + I27.html("catArchivo") + '</span>';
+    }
+    return '<span class="pill pill-oficial">' + I27.ico("check-cuadro") + I27.html("catOficial") + '</span>';
+  }
+
+  function fechaGenerada(iso) {
+    return I27.htmlDato(I27.fechaLarga(iso));
+  }
+
+  function fuentesDe(conv) {
+    const vistas = {};
+    const out = [];
+    const agregar = function (titulo, url) {
+      const u = I27.urlSegura(url);
+      if (!u || vistas[u]) return;
+      vistas[u] = true;
+      out.push({ titulo: titulo || ("Fuente oficial · " + I27.hostDe(u)), url: u });
+    };
+    agregar(I27.txt("fuenteVer"), conv.fuente);
+    (conv.fuentes || []).forEach(function (f) { agregar(f.titulo, f.url); });
+    return out;
+  }
+
+  function bloqueFuentes(conv, tituloTag) {
+    const fs = fuentesDe(conv);
+    if (!fs.length) return "";
+    const tag = tituloTag || "h2";
+    const links = fs.map(function (f) {
+      return '<li><a class="fuente-link" href="' + I27.escapar(f.url) + '" target="_blank" rel="noopener noreferrer">' +
+        I27.ico("fuente") + '<span class="fuente-txt"><b>' + I27.htmlDato(f.titulo) + '</b>' +
+        '<small>' + I27.escapar(I27.hostDe(f.url)) + '</small></span></a></li>';
+    }).join("");
+    return '<div class="fuentes"><' + tag + ' class="fuentes-t">' + I27.html("fuentesTitle") + '</' + tag + '>' +
+      '<ul class="fuentes-lista">' + links + '</ul></div>';
+  }
+
+  function linkFuente(conv, clase) {
+    const url = I27.urlSegura(conv.fuente);
+    if (!url) return "";
+    return '<a class="' + (clase || "fuente-inline") + '" href="' + I27.escapar(url) + '" target="_blank" rel="noopener noreferrer">' +
+      I27.ico("fuente") + '<span>' + I27.html("fuenteVer") + '</span><small>' + I27.escapar(I27.hostDe(url)) + '</small></a>';
+  }
+
+  /** Bloque de datos oficiales de una convocatoria: estado, monto, referencia, nota y fuentes. */
+  function bloqueDatosConv(conv) {
+    const chips = [];
+    if (conv.monto) {
+      chips.push('<p class="dato-chip"><span class="dato-lbl">' + I27.html("montoLabel") + '</span> <b>' + I27.htmlDato(conv.monto) + '</b></p>');
+    }
+    if (conv.referencia) {
+      chips.push('<p class="dato-chip"><span class="dato-lbl">' + I27.html("refLabel") + '</span> <b>' + I27.htmlDato(conv.referencia) + '</b></p>');
+    }
+    const nota = conv.nota ? '<p class="conv-nota">' + I27.ico("info") + '<span>' + I27.htmlDato(conv.nota) + '</span></p>' : "";
+    return '<section class="conv-datos" aria-label="' + I27.escapar(I27.txt("datosTitle")) + '">' +
+      (chips.length ? '<div class="conv-chips">' + chips.join("") + '</div>' : '') +
+      nota + bloqueFuentes(conv, "h2") +
+      '</section>';
+  }
+
+  /** Hoja imprimible A4: es el documento para la oficina, siempre en castellano. */
+  function hojaHTML(conv) {
     const items = conv.requisitos.map(function (r, i) {
       return '<li><span class="hoja-n" aria-hidden="true">' + (i + 1) + '.</span>' +
         '<span class="hoja-caja" aria-hidden="true"></span>' +
         '<span class="hoja-req">' + I27.escapar(r.nombre) + '</span></li>';
     }).join("");
-    const nota = cat && cat.nota ? '<p class="hoja-ejemplo">' + I27.escapar(cat.nota) + '</p>' : "";
+    const meta = [conv.entidad];
+    if (conv.referencia) meta.push(conv.referencia);
+    const datos = [
+      '<div class="hoja-dato hoja-dato--plazo"><span>' + I27.escapar(T_ES.s4dl) + '</span><b>' + I27.escapar(I27.fechaLarga(conv.cierre)) + '</b></div>',
+      '<div class="hoja-dato"><span>' + I27.escapar(T_ES.s4inicio) + '</span><b>' + I27.escapar(I27.fechaLarga(conv.inicio)) + '</b></div>',
+      '<div class="hoja-dato"><span>' + I27.escapar(T_ES.s1where) + '</span><b>' + I27.escapar(conv.lugar) + '</b></div>'
+    ];
+    if (conv.monto) {
+      datos.push('<div class="hoja-dato"><span>' + I27.escapar(T_ES.s4monto) + '</span><b>' + I27.escapar(conv.monto) + '</b></div>');
+    }
     return '<article class="hoja">' +
       '<header class="hoja-cab">' +
         '<div class="hoja-marca">' + I27.logoHTML("hoja-logo") +
@@ -324,48 +486,34 @@
         '<p class="hoja-kicker">' + I27.escapar(T_ES.s4sheetSub) + '</p>' +
         '<p class="hoja-num">' + I27.escapar(T_ES.s4num.replace("{n}", conv.numero)) + '</p>' +
         '<h3>' + I27.escapar(conv.titulo) + '</h3>' +
-        '<p class="hoja-meta">' + I27.escapar(conv.entidad) + '</p>' +
+        '<p class="hoja-meta">' + I27.escapar(meta.join(" · ")) + '</p>' +
       '</header>' +
-      '<div class="hoja-datos">' +
-        '<div class="hoja-dato hoja-dato--plazo"><span>' + I27.escapar(T_ES.s4dl) + '</span><b>' + I27.escapar(I27.fechaLarga(conv.cierre)) + '</b></div>' +
-        '<div class="hoja-dato"><span>' + I27.escapar(T_ES.s1where) + '</span><b>' + I27.escapar(conv.lugar) + '</b></div>' +
-      '</div>' +
+      '<div class="hoja-datos">' + datos.join("") + '</div>' +
       '<p class="hoja-nota">' + I27.ico("toque") + '<span>' + I27.escapar(T_ES.s4markAtHome) + '</span></p>' +
       '<ol class="hoja-lista">' + items + '</ol>' +
       '<footer class="hoja-pie">' +
-        '<p class="hoja-sede"><b>' + I27.escapar(T_ES.s4sede) + '</b> ' + I27.escapar(T_ES.s4contact) + '</p>' + nota +
+        '<p class="hoja-sede"><b>' + I27.escapar(T_ES.s4entidad) + '</b> ' + I27.escapar(conv.entidad) +
+          ' · <b>' + I27.escapar(T_ES.s4sede) + '</b> ' + I27.escapar(conv.lugar) + '</p>' +
+        '<p class="hoja-fuente"><b>' + I27.escapar(T_ES.s4fuente) + '</b> ' + I27.escapar(conv.fuente) + '</p>' +
       '</footer>' +
       '</article>';
   }
   I27.hojaHTML = hojaHTML;
 
-  function idUrl(id) {
-    return encodeURIComponent(String(id));
-  }
-
-  function pillCatalogo(cat) {
-    return cat.origen === "importado"
-      ? '<span class="pill pill-importado">' + I27.ico("archivo") + I27.html("catImported") + '</span>'
-      : '<span class="pill pill-ejemplo">' + I27.ico("info") + I27.html("catExample") + '</span>';
-  }
-
-  function fechaGenerada(iso) {
-    return I27.htmlDato(I27.fechaLarga(iso));
-  }
-
-  /** Fotos temáticas por convocatoria (solo para el catálogo de ejemplo). */
+  /** Fotos ilustrativas por convocatoria (locales, con licencia libre). */
   const FOTOS_CONV = {
-    c014: { src: "img/conv-pasto.webp", alt: "Colinas cubiertas de pasto verde.", w: 800, h: 533 },
-    c015: { src: "img/conv-fertilizante.webp", alt: "Plantas de papa en hileras sobre tierra de cultivo.", w: 800, h: 600 },
-    c016: { src: "img/conv-abono.webp", alt: "Flores rosadas y hojas verdes de una planta.", w: 800, h: 600 }
+    "eemri-2026": { src: "img/conv-fertilizante.webp", alt: "Plantas de papa en hileras sobre tierra de cultivo.", w: 800, h: 600 },
+    "procompite-puno-2026": { src: "img/conv-pasto.webp", alt: "Colinas cubiertas de pasto verde.", w: 800, h: 533 },
+    "becas-psea-inia-2026": { src: "img/conv-abono.webp", alt: "Flores rosadas y hojas verdes de una planta.", w: 800, h: 600 },
+    "procompite-carabaya-2026": { src: "img/hero-campo.webp", alt: "Flores de papa en un campo de cultivo.", w: 1400, h: 932 }
   };
 
   /** Créditos de las fotos locales (autor, licencia y fuente). */
   const CREDITOS_FOTOS = [
     { titulo: "Potato Flower on the field", autor: "Ezhuttukari", uso: "Portada", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Potato_Flower_on_the_field.jpg" },
-    { titulo: "Green Hills", autor: "Matt Bango", uso: "Convocatoria 014", lic: "CC0 1.0", licUrl: "https://creativecommons.org/publicdomain/zero/1.0/", fuente: "https://stocksnap.io/photo/green-hills-ZHEWN9GFT7" },
-    { titulo: "Potato plantations in Phobjikha", autor: "Phuentsho", uso: "Convocatoria 015", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Potato_plantations_in_Phobjikha.jpg" },
-    { titulo: "Melochia corchorifolia by kadavoor", autor: "Jeevan Jose", uso: "Convocatoria 016", lic: "CC BY-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fuente: "https://commons.wikimedia.org/wiki/File:Melochia_corchorifolia_by_kadavoor.jpg" },
+    { titulo: "Green Hills", autor: "Matt Bango", uso: "Tarjeta de convocatoria", lic: "CC0 1.0", licUrl: "https://creativecommons.org/publicdomain/zero/1.0/", fuente: "https://stocksnap.io/photo/green-hills-ZHEWN9GFT7" },
+    { titulo: "Potato plantations in Phobjikha", autor: "Phuentsho", uso: "Tarjeta de convocatoria", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Potato_plantations_in_Phobjikha.jpg" },
+    { titulo: "Melochia corchorifolia by kadavoor", autor: "Jeevan Jose", uso: "Tarjeta de convocatoria", lic: "CC BY-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-sa/4.0/", fuente: "https://commons.wikimedia.org/wiki/File:Melochia_corchorifolia_by_kadavoor.jpg" },
     { titulo: "Peru Chenopodium quinoa", autor: "Crops for the Future", uso: "Mi avance", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Peru_Chenopodium_quinoa.jpg" },
     { titulo: "Camino a Puno golpeando quinoa", autor: "Michael Hermann", uso: "Vista de la agencia", lic: "CC BY-SA 3.0", licUrl: "https://creativecommons.org/licenses/by-sa/3.0/", fuente: "https://commons.wikimedia.org/wiki/File:Camino_a_Puno_Golpeando_quinoa.JPG" }
   ];
@@ -373,9 +521,9 @@
   function creditosFotosHTML() {
     const items = CREDITOS_FOTOS.map(function (f) {
       return '<li class="cred-foto">' +
-        '<a class="cred-chip" href="' + f.fuente + '" rel="noopener"><span>' + I27.escapar(f.titulo) + ' · ' + I27.escapar(f.autor) +
+        '<a class="cred-chip" href="' + f.fuente + '" target="_blank" rel="noopener noreferrer"><span>' + I27.escapar(f.titulo) + ' · ' + I27.escapar(f.autor) +
           '<span class="cred-uso"> — ' + I27.escapar(f.uso) + '</span></span></a>' +
-        '<a class="cred-chip cred-lic" href="' + f.licUrl + '" rel="noopener license">' + I27.escapar(f.lic) + '</a>' +
+        '<a class="cred-chip cred-lic" href="' + f.licUrl + '" target="_blank" rel="noopener noreferrer license">' + I27.escapar(f.lic) + '</a>' +
         '</li>';
     }).join("");
     return '<div class="cred-fotos">' +
@@ -386,12 +534,90 @@
   }
 
   /* ======================================================================
+     BLOQUES DINÁMICOS QUE REPINTA app.js
+     ====================================================================== */
+  function senalHTML() {
+    const st = I27.App.estado();
+    if (st.online) {
+      return '<div class="sync ok">' + I27.ico("senal") +
+        '<div class="sync-cuerpo"><b>' + I27.html("s5with") + '</b><span>' + I27.html("s5withSub") + '</span></div></div>';
+    }
+    return '<div class="sync falta">' + I27.ico("sin-senal") +
+      '<div class="sync-cuerpo"><b>' + I27.html("s5without") + '</b><span>' + I27.html("s5withoutSub") + '</span></div></div>';
+  }
+
+  function actualizacionHTML() {
+    const st = I27.App.estado();
+    const a = st.actualizacion || { estado: "inicial" };
+    const cat = I27.App.catalogo();
+    let texto = "", tipo = "", ico = "nube";
+    if (!st.online) { texto = I27.html("updOffline"); tipo = "warn"; ico = "sin-senal"; }
+    else if (a.estado === "cargando") { texto = I27.html("updChecking"); tipo = "info"; ico = "actualizar"; }
+    else if (a.estado === "ok") {
+      texto = I27.html("updOk", { v: a.version, n: a.n }) + " · " + I27.escapar(I27.fechaHoraCorta(a.ts));
+      tipo = "ok"; ico = "check";
+    }
+    else if (a.estado === "igual") {
+      texto = I27.html("updSame", { v: a.version }) + " · " + I27.escapar(I27.fechaHoraCorta(a.ts));
+      tipo = "ok"; ico = "check";
+    }
+    else if (a.estado === "offline") { texto = I27.html("updOffline"); tipo = "warn"; ico = "sin-senal"; }
+    else if (a.estado === "error") { texto = I27.html("updError", { motivo: a.motivo || "sin respuesta" }); tipo = "warn"; ico = "alerta"; }
+    else { texto = I27.html("updNever"); ico = "nube"; }
+
+    const guardado = cat && cat.actualizado
+      ? '<p class="upd-guardado">' + I27.html("updSaved", { fecha: I27.fechaHoraCorta(cat.actualizado) }) + '</p>'
+      : "";
+    return '<p class="upd-estado ' + tipo + '">' + I27.ico(ico) + '<span>' + texto + '</span></p>' + guardado +
+      '<button type="button" class="btn btn-bloque btn-sm" data-action="actualizar"' + (a.estado === "cargando" ? " disabled" : "") + '>' +
+      I27.ico("actualizar") + '<span>' + I27.html("btnUpdate") + '</span></button>';
+  }
+
+  function instalarHTML() {
+    const st = I27.App.estado();
+    const inst = st.instalacion || {};
+    const instalada = !!(inst.instalada || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+    if (instalada) {
+      return '<div class="instalar-caja instalada"><p class="instalar-tit">' + I27.ico("check-cuadro") + '<span>' + I27.html("instTitle") + '</span></p>' +
+        '<p class="instalar-nota">' + I27.html("instInstalled") + '</p></div>';
+    }
+    let cuerpo = "";
+    if (inst.disponible) {
+      cuerpo = '<p class="instalar-nota">' + I27.html("instHow") + '</p>' +
+        '<button type="button" class="btn btn-amarillo btn-bloque" data-action="instalar">' + I27.ico("instalar") + '<span>' + I27.html("instBtn") + '</span></button>';
+    } else {
+      let clave = "instMenu";
+      if (location.protocol === "file:") clave = "instFile";
+      else if (inst.sw === "no-seguro") clave = "instHttp";
+      cuerpo = '<p class="instalar-nota">' + I27.html(clave) + '</p>';
+    }
+    let pie = "";
+    if (inst.sw === "activo") {
+      pie = '<p class="instalar-sw ok">' + I27.ico("check") + '<span>' + I27.html("swActivo") + '</span></p>';
+    } else if (inst.sw === "no-seguro" || inst.sw === "no-soportado" || inst.sw === "error") {
+      pie = '<p class="instalar-sw">' + I27.ico("info") + '<span>' + I27.html("swInactivo") + '</span></p>';
+    }
+    return '<div class="instalar-caja"><p class="instalar-tit">' + I27.ico("instalar") + '<span>' + I27.html("instTitle") + '</span></p>' +
+      cuerpo + pie + '</div>';
+  }
+
+  /* ======================================================================
      INICIO
      ====================================================================== */
   function vistaInicio() {
     const cat = I27.App.catalogo();
-    const generado = cat.generado && I27.fechaISOValida(cat.generado) ? ' · ' + fechaGenerada(cat.generado) : "";
-    const nombreCat = cat.origen === "importado" && cat.nombre ? ' <span class="catalogo-nombre">· ' + I27.escapar(cat.nombre) + '</span>' : "";
+    const st = I27.App.estado();
+    const n = cat.convocatorias.length;
+    const abiertas = cat.convocatorias.filter(function (c) {
+      const e = I27.estadoConv(c);
+      return e === "abierta" || e === "cierra-hoy";
+    }).length;
+    const generado = cat.generado && I27.fechaISOValida(cat.generado) ? " · Verificado: " + fechaGenerada(cat.generado) : "";
+    const actualizado = cat.origen !== "oficial" && cat.actualizado ? " · Actualizado: " + I27.htmlDato(I27.fechaHoraCorta(cat.actualizado)) : "";
+    const nombreCat = cat.origen !== "oficial" && cat.nombre ? ' <span class="catalogo-nombre">· ' + I27.htmlDato(cat.nombre) + '</span>' : "";
+    const filaAbiertas = abiertas > 0
+      ? '<div class="hero-mini-row ok">' + I27.ico("check") + '<span>' + I27.html("heroMiniAbiertas") + '</span><b>' + abiertas + '</b></div>'
+      : '<div class="hero-mini-row falta">' + I27.ico("alerta") + '<span>' + I27.html("heroMiniAbiertas") + '</span><b>0</b></div>';
 
     return '<section class="pantalla pantalla-inicio" aria-labelledby="tInicio">' +
       '<div class="hero">' +
@@ -402,25 +628,29 @@
           '<p class="hero-lead">' + I27.html("s0lead") + '</p>' +
           '<div class="hero-acciones">' +
             '<button type="button" class="btn btn-amarillo btn-grande" id="btnScan" data-action="escanear">' + I27.ico("escaneo") + '<span>' + I27.html("s0scan") + '</span></button>' +
+            '<button type="button" class="btn btn-claro btn-grande" id="btnScanImg" data-action="escanear-imagen">' + I27.ico("imagen") + '<span>' + I27.html("s0scanImg") + '</span></button>' +
             '<button type="button" class="btn btn-claro btn-grande" id="btnFile" data-action="archivo">' + I27.ico("archivo") + '<span>' + I27.html("s0file") + '</span></button>' +
           '</div>' +
-          '<p class="hero-demo">' + I27.ico("info") + '<span>' + I27.html("s0demo") + '</span></p>' +
+          '<p class="hero-nota">' + I27.ico("info") + '<span>' + I27.html("s0scanNote") + '</span></p>' +
           '<div id="scanBox" class="scan-box" hidden>' +
-            '<div class="scan-visual" aria-hidden="true"><span class="scan-codigo"></span><span class="scan-laser"></span></div>' +
-            '<p class="scan-msg" id="scanMsg" role="status"></p>' +
+            '<div class="scan-cuerpo">' +
+              '<video id="qrVideo" class="scan-video" playsinline muted hidden aria-label="' + I27.escapar(I27.txt("scanVideoAria")) + '"></video>' +
+              '<p class="scan-msg" id="scanMsg" role="status" aria-live="polite"></p>' +
+              '<button type="button" class="btn btn-sm" id="btnScanStop" data-action="detener-camara" hidden>' + I27.ico("camara") + '<span>' + I27.html("s0scanStop") + '</span></button>' +
+            '</div>' +
           '</div>' +
-          '<div id="importMsg" aria-live="assertive"></div>' +
+          '<div id="importMsg" aria-live="polite"></div>' +
         '</div>' +
         '<div class="hero-arte" aria-hidden="true">' +
           '<span class="hero-sol"></span>' +
           '<span class="hero-sol-anillo"></span>' +
           '<figure class="hero-foto"><img src="img/hero-campo.webp" alt="" width="1400" height="932" decoding="async" fetchpriority="high"></figure>' +
-          '<span class="hero-sticker">' + I27.ico("escudo") + '<span>Sin conexión</span></span>' +
+          '<span class="hero-sticker">' + I27.ico("escudo") + '<span>' + I27.html("stickerOffline") + '</span></span>' +
           '<div class="hero-mini">' +
-            '<div class="hero-mini-top"><span class="hero-mini-num">014</span><span class="hero-mini-tit">Semilla de pasto</span></div>' +
-            '<div class="hero-mini-row ok">' + I27.ico("check") + '<span>Copia de DNI</span><b>OK</b></div>' +
-            '<div class="hero-mini-row falta">' + I27.ico("alerta") + '<span>Copia de RUC</span><b>FALTA</b></div>' +
-            '<div class="hero-mini-row ok">' + I27.ico("check") + '<span>Comprobante</span><b>OK</b></div>' +
+            '<div class="hero-mini-top"><span class="hero-mini-num">I27</span><span class="hero-mini-tit">' + I27.html("heroMiniTitle") + '</span></div>' +
+            '<div class="hero-mini-row ok">' + I27.ico("check") + '<span>' + I27.html("heroMiniFuente") + '</span><b>gob.pe</b></div>' +
+            filaAbiertas +
+            '<div class="hero-mini-row ok">' + I27.ico("check") + '<span>' + I27.html("navCalls") + '</span><b>' + n + '</b></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -434,7 +664,7 @@
         '</div>' +
         '<ol class="pasos">' +
           '<li class="paso"><span class="paso-n" aria-hidden="true">1</span><div class="paso-cuerpo"><h3>' + I27.html("s0how1t") + '</h3><p>' + I27.html("s0how1") + '</p></div><span class="paso-ico paso-ico--1" aria-hidden="true">' + I27.ico("escaneo") + '</span></li>' +
-          '<li class="paso"><span class="paso-n" aria-hidden="true">2</span><div class="paso-cuerpo"><h3>' + I27.html("s0how2t") + '</h3><p>' + I27.html("s0how2") + '</p></div><span class="paso-ico paso-ico--2" aria-hidden="true">' + I27.ico("archivo") + '</span></li>' +
+          '<li class="paso"><span class="paso-n" aria-hidden="true">2</span><div class="paso-cuerpo"><h3>' + I27.html("s0how2t") + '</h3><p>' + I27.html("s0how2") + '</p></div><span class="paso-ico paso-ico--2" aria-hidden="true">' + I27.ico("imagen") + '</span></li>' +
           '<li class="paso"><span class="paso-n" aria-hidden="true">3</span><div class="paso-cuerpo"><h3>' + I27.html("s0how3t") + '</h3><p>' + I27.html("s0how3") + '</p></div><span class="paso-ico paso-ico--3" aria-hidden="true">' + I27.ico("toque") + '</span></li>' +
         '</ol>' +
       '</section>' +
@@ -444,10 +674,15 @@
         '<div class="catalogo-txt">' +
           '<p class="catalogo-kicker">' + I27.html("catTitle") + '</p>' +
           '<p class="catalogo-titulo">' + pillCatalogo(cat) + nombreCat + '</p>' +
-          '<p class="catalogo-meta">' + I27.html("catVersion", { v: cat.version }) + ' · ' + I27.html("catConvs", { n: cat.convocatorias.length }) + generado + '</p>' +
+          '<p class="catalogo-meta">' + I27.html("catVersion", { v: cat.version }) + ' · ' + I27.html("catConvs", { n: n }) + generado + actualizado + '</p>' +
         '</div>' +
-        '<a class="btn btn-sm" href="#/convocatorias">' + I27.html("s0view") + I27.ico("flecha") + '</a>' +
+        '<div class="catalogo-acciones">' +
+          '<button type="button" class="btn btn-sm" data-action="actualizar">' + I27.ico("actualizar") + '<span>' + I27.html("updateBtn") + '</span></button>' +
+          '<a class="btn btn-sm" href="#/convocatorias">' + I27.html("s0view") + I27.ico("flecha") + '</a>' +
+        '</div>' +
+        '<div class="catalogo-upd" data-actualizar-host>' + actualizacionHTML() + '</div>' +
       '</div>' +
+      '<div class="instalar-host" data-instalar-host>' + instalarHTML() + '</div>' +
       '<p class="nota-pie nota-centro">' + I27.ico("info") + '<span>' + I27.html("s0foot") + '</span></p>' +
 
       '<footer class="creditos">' +
@@ -455,7 +690,8 @@
         '<p>' + I27.html("credSchool") + '</p>' +
         '<p>' + I27.html("credTeam") + '</p>' +
         '<p>' + I27.html("credTeacher") + '</p>' +
-        '<p>' + I27.html("credSim") + '</p>' +
+        '<p>' + I27.html("credData") + '</p>' +
+        '<p>' + I27.html("credTech") + '</p>' +
         '<p>' + I27.html("credFont") + '</p>' +
         creditosFotosHTML() +
       '</footer>' +
@@ -474,26 +710,32 @@
       const id = idUrl(c.id);
       const foto = FOTOS_CONV[c.id];
       const pf = I27.partesFecha(c.cierre);
+      const est = I27.estadoConv(c);
       const num = I27.escapar(c.numero);
       const portada = foto
-        ? '<div class="conv-portada"><img src="' + foto.src + '" alt="' + I27.escapar(foto.alt) + '" width="' + foto.w + '" height="' + foto.h + '" loading="lazy" decoding="async"><span class="conv-num-badge">N.º ' + num + '</span></div>'
-        : '<div class="conv-portada conv-portada--generica" aria-hidden="true"><span class="conv-num-gigante">' + num + '</span></div>';
+        ? '<div class="conv-portada"><img src="' + foto.src + '" alt="' + I27.escapar(foto.alt) + '" width="' + foto.w + '" height="' + foto.h + '" loading="lazy" decoding="async"><span class="conv-num-badge">' + num + '</span></div>'
+        : '<div class="conv-portada conv-portada--generica" aria-hidden="true"><span class="conv-num-gigante">' + num + '</span><span class="conv-num-badge">' + num + '</span></div>';
+      const lineaEstado = est === "cerrada" ? I27.textoDias(c.cierre)
+        : (est === "proxima" ? I27.textoInicio(c.inicio) : I27.textoDias(c.cierre));
 
       return '<article class="conv" data-conv="' + I27.escapar(c.id) + '">' +
         portada +
         '<div class="conv-cuerpo">' +
           '<p class="conv-entidad">' + I27.htmlDato(c.entidad) + '</p>' +
           '<h2>' + I27.htmlDato(c.titulo) + '</h2>' +
-          '<div class="conv-estado">' + I27.chipConv(c, hechos, total) + '</div>' +
+          '<div class="conv-estado">' + estadoPill(c) + I27.chipConv(c, hechos, total) + '</div>' +
           '<div class="conv-plazo">' +
             '<span class="plazo-dia" aria-hidden="true"><b>' + pf.dia + '</b><small>' + pf.mesCorto + '</small></span>' +
             '<div class="plazo-datos">' +
               '<span class="plazo-lbl">' + I27.html("s2dl") + '</span>' +
               '<b class="plazo-completa">' + I27.htmlDato(I27.fechaLarga(c.cierre)) + '</b>' +
-              '<span class="plazo-dias">' + I27.htmlDato(I27.textoDias(c.cierre)) + '</span>' +
+              '<span class="plazo-dias">' + I27.htmlDato(lineaEstado) + '</span>' +
             '</div>' +
           '</div>' +
+          (c.monto ? '<p class="conv-monto">' + I27.ico("destello") + '<span><b>' + I27.html("montoLabel") + ':</b> ' + I27.htmlDato(c.monto) + '</span></p>' : '') +
           '<p class="conv-lugar">' + I27.ico("ubicacion") + '<span><b>' + I27.html("s1where") + ':</b> ' + I27.htmlDato(c.lugar) + '</span></p>' +
+          '<p class="conv-lugar">' + I27.ico("calendario") + '<span><b>' + I27.html("s1inicio") + ':</b> ' + I27.htmlDato(I27.fechaLarga(c.inicio)) + '</span></p>' +
+          linkFuente(c) +
           '<div class="conv-acciones">' +
             '<a class="btn btn-amarillo btn-sm" href="#/requisitos/' + id + '">' + I27.ico("check-cuadro") + '<span>' + I27.html("btnMark") + '</span></a>' +
             '<a class="btn btn-sm" href="#/escuchar/' + id + '/notice">' + I27.ico("altavoz") + '<span>' + I27.html("btnListen") + '</span></a>' +
@@ -502,7 +744,7 @@
         '</article>';
     }).join("");
 
-    const aviso = st.senal ? "" : '<p class="mensaje warn" role="status">' + I27.ico("nube") + '<span>' + I27.html("signalNote") + '</span></p>';
+    const aviso = st.online ? "" : '<p class="mensaje warn" role="status">' + I27.ico("nube") + '<span>' + I27.html("signalNote") + '</span></p>';
 
     return '<section class="pantalla" aria-labelledby="tConvs">' +
       '<div class="pagina-cab">' +
@@ -516,7 +758,7 @@
       aviso +
       '<div class="pila pila-conv">' + cards + '</div>' +
       '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s1footer") + '</span></p>' +
-      '<p class="fila-volver"><a class="btn btn-sm" href="#/inicio">' + I27.ico("subir") + I27.html("s0more") + '</a></p>' +
+      '<p class="fila-volver"><a class="btn btn-sm" href="#/inicio">' + I27.ico("atras") + I27.html("s0more") + '</a></p>' +
       '</section>';
   }
 
@@ -531,6 +773,9 @@
     const completo = hechos === total;
     const pf = I27.partesFecha(conv.cierre);
     const id = idUrl(conv.id);
+    const est = I27.estadoConv(conv);
+    const lineaEstado = est === "cerrada" ? "Cerró el " + I27.fechaLarga(conv.cierre)
+      : (est === "proxima" ? I27.textoInicio(conv.inicio) : I27.textoDias(conv.cierre));
 
     const reqs = conv.requisitos.map(function (r) {
       const ok = !!m[r.id];
@@ -547,7 +792,8 @@
       '<div class="detalle-cabecera">' +
         '<div class="detalle-info">' +
           '<div class="detalle-top">' +
-            '<span class="conv-num-badge conv-num-badge--estatica">' + I27.html("convLabel") + ' N.º ' + I27.escapar(conv.numero) + '</span>' +
+            '<span class="conv-num-badge conv-num-badge--estatica">' + I27.htmlDato(conv.numero) + '</span>' +
+            estadoPill(conv) +
             '<span id="chipConv">' + I27.chipConv(conv, hechos, total) + '</span>' +
           '</div>' +
           '<h1 id="tReq">' + I27.htmlDato(conv.titulo) + '</h1>' +
@@ -559,10 +805,11 @@
           '<div class="detalle-plazo-txt">' +
             '<span class="detalle-plazo-lbl">' + I27.html("s2dl") + '</span>' +
             '<b class="detalle-plazo-fecha">' + I27.htmlDato(I27.fechaLarga(conv.cierre)) + '</b>' +
-            '<span class="detalle-plazo-dias">' + I27.htmlDato(I27.textoDias(conv.cierre)) + '</span>' +
+            '<span class="detalle-plazo-dias">' + I27.htmlDato(lineaEstado) + '</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
+      bloqueDatosConv(conv) +
       '<div class="resumen-req' + (completo ? " ok" : "") + '" id="resumenReq" role="status" aria-live="polite" aria-atomic="true">' +
         resumenHTML(conv, m) +
       '</div>' +
@@ -605,7 +852,7 @@
         '<div><p class="kicker">' + I27.html("s3kicker") + '</p>' +
         '<h1 id="tEsc">' + I27.html("s3t") + '</h1></div>' +
       '</div>' +
-      '<p class="entradilla">' + I27.html("convLabel") + ' ' + I27.escapar(conv.numero) + ' · ' + I27.htmlDato(conv.titulo) + '</p>' +
+      '<p class="entradilla">' + I27.htmlDato(conv.numero) + ' · ' + I27.htmlDato(conv.titulo) + '</p>' +
 
       '<div class="modos" role="group" aria-label="' + I27.escapar(I27.txt("s3t")) + '">' +
         '<a href="#/escuchar/' + id + '/notice"' + (esLista ? '' : ' aria-current="page"') + '>' + I27.ico("altavoz") + '<span>' + I27.html("tabNotice") + '</span></a>' +
@@ -697,21 +944,21 @@
      MI AVANCE
      ====================================================================== */
   function vistaAvance() {
-    const st = I27.App.estado();
     const cat = I27.App.catalogo();
     let totalOk = 0, totalReq = 0, listas = 0;
 
     const grupos = cat.convocatorias.map(function (c) {
       const m = I27.App.marcasDe(c);
       const total = c.requisitos.length;
-      const hechos = c.requisitos.filter(function (r) { return !!m[r.id]; }).length;
+      const marcados = c.requisitos.filter(function (r) { return !!m[r.id]; });
       const faltan = c.requisitos.filter(function (r) { return !m[r.id]; });
-      totalOk += hechos; totalReq += total;
+      const hechos = marcados.length;
+      totalOk += hechos;
+      totalReq += total;
       const completo = faltan.length === 0;
       if (completo) listas += 1;
       const id = idUrl(c.id);
       const pct = total ? Math.round((hechos / total) * 100) : 0;
-      const marcados = c.requisitos.filter(function (r) { return !!m[r.id]; });
 
       const listaMarcados = marcados.length
         ? '<ul class="lista-marcas">' + marcados.map(function (r) {
@@ -734,7 +981,7 @@
       return '<article class="grupo-avance" data-conv="' + I27.escapar(c.id) + '">' +
         '<div class="grupo-cab">' +
           '<div class="grupo-tit">' +
-            '<span class="conv-num-badge conv-num-badge--estatica">N.º ' + I27.escapar(c.numero) + '</span>' +
+            '<span class="conv-num-badge conv-num-badge--estatica">' + I27.htmlDato(c.numero) + '</span>' +
             '<h3>' + I27.htmlDato(c.titulo) + '</h3>' +
           '</div>' +
           '<span class="grupo-cuenta">' + I27.html("s5groupOk", { ok: hechos, total: total }) + '</span>' +
@@ -751,16 +998,6 @@
         '<a class="btn btn-amarillo" href="#/convocatorias">' + I27.ico("lista") + '<span>' + I27.html("btnMark") + '</span></a></div>'
       : '';
 
-    const sync = st.senal
-      ? '<div class="sync ok">' + I27.ico("senal") +
-          '<div class="sync-cuerpo"><b>' + I27.html("s5with") + '</b><span>' + I27.html("s5withSub") + '</span></div></div>'
-      : '<div class="sync falta">' + I27.ico("sin-senal") +
-          '<div class="sync-cuerpo"><b>' + I27.html("s5without") + '</b><span>' + I27.html("s5withoutSub") + '</span></div></div>';
-
-    const resetCat = cat.origen === "importado"
-      ? '<button type="button" class="btn btn-bloque" data-action="reset-catalogo">' + I27.ico("actualizar") + '<span>' + I27.html("demoResetCat") + '</span></button>'
-      : '';
-
     return '<section class="pantalla" aria-labelledby="tAvance">' +
       '<div class="pagina-cab"><div><p class="kicker">' + I27.html("s5kicker") + '</p>' +
       '<h1 id="tAvance">' + I27.html("s5t") + '</h1></div></div>' +
@@ -773,7 +1010,7 @@
         '</div>' +
         '<figure class="aseguro-foto"><img src="img/avance-quinua.webp" alt="" width="1280" height="960" loading="lazy" decoding="async"></figure>' +
       '</div>' +
-      sync +
+      '<div data-senal-host>' + senalHTML() + '</div>' +
 
       '<div class="avance-stats">' +
         '<div class="stat stat-ok"><span class="stat-num">' + totalOk + '</span><span class="stat-lbl">' + I27.html("s5statOk") + '</span></div>' +
@@ -786,15 +1023,19 @@
           '<h2 class="subtitulo" id="tMarcas">' + I27.html("s5list") + '</h2>' +
           '<div class="grupos-marcas">' + vacio + grupos + '</div>' +
         '</section>' +
-        '<aside class="demo-caja" aria-labelledby="tDemo">' +
-          '<span class="demo-tag">' + I27.html("demoTag") + '</span>' +
-          '<h2 id="tDemo">' + I27.html("demo") + '</h2>' +
-          '<p class="demo-hint">' + I27.html("demoHint") + '</p>' +
-          '<div class="demo-acciones">' +
-            '<button type="button" class="btn btn-bloque" data-action="senal">' + I27.ico(st.senal ? "sin-senal" : "senal") + '<span>' + I27.html(st.senal ? "demoToWithout" : "demoToWith") + '</span></button>' +
-            '<button type="button" class="btn btn-bloque" data-action="reset-marcas">' + I27.ico("reiniciar") + '<span>' + I27.html("demoReset") + '</span></button>' +
-            resetCat +
-          '</div>' +
+        '<aside class="avance-lado">' +
+          '<section class="tools-caja" aria-labelledby="tTools">' +
+            '<p class="tools-kicker">' + I27.html("toolsKicker") + '</p>' +
+            '<h2 id="tTools">' + I27.html("toolsTitle") + '</h2>' +
+            '<div class="upd-caja" data-actualizar-host>' + actualizacionHTML() + '</div>' +
+            '<div class="share-caja">' +
+              '<h3 class="share-tit">' + I27.html("shareTitle") + '</h3>' +
+              '<button type="button" class="btn btn-amarillo btn-bloque" data-action="compartir">' + I27.ico("compartir") + '<span>' + I27.html("btnShare") + '</span></button>' +
+              '<button type="button" class="btn btn-bloque" data-action="descargar">' + I27.ico("descargar") + '<span>' + I27.html("btnDownload") + '</span></button>' +
+              '<p class="share-nota">' + I27.html("shareNote") + '</p>' +
+            '</div>' +
+          '</section>' +
+          '<div class="instalar-host" data-instalar-host>' + instalarHTML() + '</div>' +
         '</aside>' +
       '</div>' +
       '</section>';
@@ -805,8 +1046,10 @@
      ====================================================================== */
   function iconoLog(clave) {
     const mapa = {
-      logPublicada: "check-cuadro", logImport: "archivo", logScan: "escaneo",
-      logAvance: "toque", logSync: "senal", logReset: "reiniciar", logResetCat: "actualizar"
+      logImport: "archivo", logScan: "escaneo", logCatalogo: "actualizar",
+      logAvance: "toque", logOnline: "senal", logOffline: "sin-senal",
+      logCompartir: "compartir", logCopiar: "copiar", logDescarga: "descargar",
+      logActividad: "info"
     };
     return mapa[clave] || "info";
   }
@@ -814,13 +1057,13 @@
   function vistaAgencia() {
     const cat = I27.App.catalogo();
     const convs = cat.convocatorias;
-    const ult = convs[convs.length - 1];
     const log = I27.App.bitacora();
     const generado = cat.generado && I27.fechaISOValida(cat.generado) ? fechaGenerada(cat.generado) : "—";
+    const actualizado = cat.actualizado ? I27.htmlDato(I27.fechaHoraCorta(cat.actualizado)) : I27.html("s6nunca");
 
     const registros = log.length ? log.map(function (e) {
       const detalles = (e.detalles || []).map(function (d) { return '<li>' + I27.escapar(d) + '</li>'; }).join("");
-      const clave = T_ES[e.clave] !== undefined ? e.clave : "logPublicada";
+      const clave = T_ES[e.clave] !== undefined ? e.clave : "logActividad";
       return '<li class="registro">' +
         '<span class="registro-ico" aria-hidden="true">' + I27.ico(iconoLog(clave)) + '</span>' +
         '<div class="registro-cuerpo">' +
@@ -830,6 +1073,17 @@
         '</div>' +
         '</li>';
     }).join("") : '<li class="cargando">' + I27.html("s6emptyLog") + '</li>';
+
+    const listaConvs = convs.map(function (c) {
+      const url = I27.urlSegura(c.fuente);
+      return '<li class="agencia-conv">' +
+        '<div class="agencia-conv-top"><span class="conv-num-badge conv-num-badge--estatica">' + I27.htmlDato(c.numero) + '</span>' + estadoPill(c) + '</div>' +
+        '<b>' + I27.htmlDato(c.titulo) + '</b>' +
+        '<span class="agencia-conv-ent">' + I27.htmlDato(c.entidad) + '</span>' +
+        '<a class="fuente-inline" href="' + I27.escapar(url) + '" target="_blank" rel="noopener noreferrer">' + I27.ico("fuente") +
+          '<span>' + I27.html("fuenteVer") + '</span><small>' + I27.escapar(I27.hostDe(url)) + '</small></a>' +
+        '</li>';
+    }).join("");
 
     return '<section class="pantalla" aria-labelledby="tAg">' +
       '<div class="pagina-cab">' +
@@ -843,18 +1097,22 @@
         '<article class="agencia-ficha">' +
           '<div class="ficha-cab">' +
             '<p class="ficha-kicker">' + I27.html("s6pub") + '</p>' +
-            '<span class="conv-num-badge conv-num-badge--estatica">' + I27.html("convLabel") + ' N.º ' + I27.escapar(ult.numero) + '</span>' +
-            '<h2>' + I27.htmlDato(ult.titulo) + '</h2>' +
-            '<p class="ficha-entidad">' + I27.ico("agencia") + '<span>' + I27.htmlDato(ult.entidad) + '</span></p>' +
+            '<h2>' + I27.htmlDato(cat.nombre) + '</h2>' +
+            '<p class="ficha-entidad">' + I27.ico("agencia") + '<span>' + I27.htmlDato(cat.nota) + '</span></p>' +
           '</div>' +
           '<dl class="ficha-datos">' +
             '<div><dt>' + I27.html("s6ver") + '</dt><dd class="ficha-version">v' + I27.escapar(cat.version) + '</dd></div>' +
             '<div><dt>' + I27.html("s6origen") + '</dt><dd>' + pillCatalogo(cat) + '</dd></div>' +
             '<div><dt>' + I27.html("s6convs") + '</dt><dd>' + I27.escapar(convs.length) + '</dd></div>' +
             '<div><dt>' + I27.html("s6generado") + '</dt><dd>' + generado + '</dd></div>' +
+            '<div><dt>' + I27.html("s6actualizado") + '</dt><dd>' + actualizado + '</dd></div>' +
           '</dl>' +
+          '<div class="agencia-convs">' +
+            '<h3>' + I27.html("s6lista") + '</h3>' +
+            '<ul class="agencia-convs-lista">' + listaConvs + '</ul>' +
+          '</div>' +
           '<figure class="foto-banda">' +
-            '<img src="img/agencia-quinua.webp" alt="Agricultores golpeando quinua en un campo soleado." width="1280" height="960" loading="lazy" decoding="async">' +
+            '<img src="img/agencia-quinua.webp" alt="" width="1280" height="960" loading="lazy" decoding="async">' +
             '<figcaption>' + I27.html("fotoAgencia") + '</figcaption>' +
           '</figure>' +
         '</article>' +
@@ -862,7 +1120,7 @@
         '<section class="agencia-log" aria-labelledby="tLog">' +
           '<h2 class="subtitulo" id="tLog">' + I27.html("s6log") + '</h2>' +
           '<ol class="lista-registros" role="list">' + registros + '</ol>' +
-          '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s6demoNote") + '</span></p>' +
+          '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s6logNote") + '</span></p>' +
         '</section>' +
       '</div>' +
       '</section>';
@@ -875,6 +1133,9 @@
     escuchar: vistaEscuchar,
     cartilla: vistaCartilla,
     avance: vistaAvance,
-    agencia: vistaAgencia
+    agencia: vistaAgencia,
+    senalHTML: senalHTML,
+    actualizacionHTML: actualizacionHTML,
+    instalarHTML: instalarHTML
   };
 })();

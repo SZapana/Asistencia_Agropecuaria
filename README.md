@@ -1,84 +1,122 @@
 # Asistencia Agropecuaria (I27)
 
-App para que un productor agropecuario de Puno sepa qué requisitos le pide una convocatoria de la
-agencia agraria: los marca, los escucha y se lleva una cartilla impresa. Funciona sin conexión.
+Aplicación web instalable (**PWA**) para que un productor agropecuario de Puno revise
+convocatorias oficiales, marque los requisitos que ya tiene, escuche el aviso y la lista, y se
+lleve una cartilla impresa. Funciona sin conexión y sin escribir nada.
 
-Demo académica del curso **Interacción Humano-Computador** (Universidad Nacional del Altiplano).
-Las convocatorias del catálogo de ejemplo son ficticias; el escaneo y la señal son simulados.
+Trabajo académico del curso **Interacción Humano-Computador** (Universidad Nacional del Altiplano,
+Puno, 2026).
+
+> **Estado al 17 de diciembre de 2026.** El entregable vigente es la PWA de `web/`, con datos
+> oficiales verificados. Sustituye al APK de demostración anterior: la carpeta `android/` queda
+> solo como antecedente y no forma parte de la entrega ni se recompila. Las cuatro convocatorias
+> del catálogo son reales, con norma y fuente oficial; a esa fecha todas figuraban con el plazo
+> **cerrado** y la app lo indica con la fecha real.
 
 ## Estructura
 
 | Ruta | Qué es |
 |---|---|
-| `dist/Asistencia_Agropecuaria.apk` | App Android lista para instalar. No necesita internet. |
-| `android/` | Proyecto Android (Gradle + Java) que genera el APK. Se abre en Android Studio. |
-| `web/` | La web que va dentro de la app; también se abre sola en el navegador. |
+| `web/` | PWA completa: siete pantallas, manifest, service worker, iconos, catálogo oficial, lector QR local y fuentes |
+| `android/` | Proyecto Android de la etapa anterior (demo sin permiso de INTERNET). No es parte del entregable |
+| `web/README.md` | Detalle de la PWA: pantallas, actualización, escaneo QR, almacenamiento, accesibilidad y límites |
 
-## Cómo probar
+Los informes, capturas y evaluaciones del curso no se suben al repositorio.
 
-### En el celular
+## Cómo abrir y probar
 
-1. Copie `dist/Asistencia_Agropecuaria.apk` al teléfono (o conecte el teléfono y ejecute
-   `adb install dist/Asistencia_Agropecuaria.apk`).
-2. Si Android lo pide, permita instalar desde esa fuente.
-3. Abra **Asistencia Agropecuaria**.
+### Como PWA instalable (recomendado)
 
-### En la computadora
+Para instalar la aplicación y tener modo sin conexión automático hace falta servirla por
+**HTTPS** o en **localhost**.
 
-Abra `web/index.html` con doble clic (Chrome o Edge). No necesita servidor ni instalación.
+- En la computadora, desde `web/`:
+
+  ```powershell
+  python -m http.server 8081 --bind 127.0.0.1
+  # abrir http://127.0.0.1:8081/ en Edge o Chrome
+  ```
+
+  Luego use el botón «Instalar aplicación» (si el navegador ofrece el diálogo) o el menú del
+  navegador («Instalar aplicación» / «Agregar a la pantalla de inicio»).
+- En línea: publique la carpeta `web/` en cualquier alojamiento estático con HTTPS (por ejemplo,
+  GitHub Pages). El catálogo se actualiza desde
+  `https://raw.githubusercontent.com/SZapana/Asistencia_Agropecuaria/main/web/datos/catalogo.json`.
+  Nota: **GitHub Pages aún no está activado** en este repositorio al 17 de diciembre de 2026.
+
+### Como página suelta (`file://`)
+
+Abra `web/index.html` con doble clic (Chrome o Edge). Sin servidor funcionan el catálogo, las
+marcas, la lectura en voz alta, la cartilla, el escaneo de una **imagen** QR, la carga de un
+`.json` y la actualización en línea. No se registra el service worker, no se ofrece instalación
+y la cámara puede estar restringida según el navegador.
 
 ### Recorrido
 
-1. **Inicio** → «Escanear el código» (simulado) o «Cargar desde un archivo» con un `.json` como
-   `web/datos/convocatorias_v2_ejemplo.json`.
-2. **Convocatorias** → elija una.
-3. **Requisitos** → marque lo que ya tiene; queda guardado en el dispositivo.
-4. **Escuchar** → oiga el aviso o la lista de requisitos.
-5. **Cartilla** → imprima o guarde en PDF la hoja A4.
-6. **Mi avance** y **Agencia** → lo marcado, la señal simulada y la bitácora.
+1. **Inicio** → «Escanear el código QR» (cámara), «Escanear una imagen» o «Cargar desde un archivo».
+2. **Convocatorias** → tarjetas con el estado calculado con la fecha real (Abierta / Cierra hoy /
+   Cerrada / Aún no abre), inicio y cierre, monto, referencia y enlace a la fuente oficial.
+3. **Requisitos** → toque cada requisito que ya tenga; queda guardado al instante en el celular.
+4. **Escuchar** → aviso y lista en voz alta con la voz del dispositivo; si no hay voz en
+   castellano, pasa a modo guiado a ritmo de lectura y lo explica.
+5. **Cartilla** → hoja A4 de una página para imprimir o guardar en PDF.
+6. **Mi avance** → lo marcado por convocatoria, estado real de la conexión, compartir / copiar /
+   descargar el avance (.txt) y revisar actualización en línea.
+7. **Agencia** → ficha del catálogo publicado, fuentes oficiales y bitácora local de hasta 12
+   eventos reales (solo lectura).
 
 ## Qué incluye
 
-- Siete pantallas: Inicio, Convocatorias, Requisitos, Escuchar, Cartilla, Mi avance y Agencia.
-- Tres convocatorias de ejemplo (014, 015 y 016) e importación de catálogos `.json` (máximo 512 KB).
-- Selector Castellano / Quechua / Aimara. Quechua y aimara aún no tienen traducción revisada: se
-  muestra un aviso y el texto queda en castellano.
-- Identidad visual propia («Sol y tierra»): tinta índigo, amarillo sol, turquesa y coral, con
-  Bricolage Grotesque y Manrope locales, e icono de app a juego.
-- Sin permiso de INTERNET: el HTML, CSS, JS, las fotos y las fuentes van dentro del APK.
+- **Cuatro convocatorias oficiales verificadas** en portales del Estado peruano (gob.pe) al
+  17 de diciembre de 2026, cada una con norma de referencia, monto, fechas y fuentes enlazadas:
+  - **EEMRI 2026** — MIDAGRI · Programa AGROIDEAS (RDE N.° D000076-2026-MIDAGRI-AGROIDEAS-DE).
+  - **PROCOMPITE Puno 2026** — Gobierno Regional de Puno (RER N.° 150-2026-GR-PUNO).
+  - **BECAS PSEA 2026** — MIDAGRI · INIA – PRED (Convocatoria N.° 01-2026-BECASPEA-PRED-INIA).
+  - **PROCOMPITE Carabaya 2026** — Municipalidad Provincial de Carabaya (R.A. N.° 178-2026-MPC-M/A).
+- **Escaneo QR real** con la cámara (`getUserMedia` + jsQR local) y respaldo con una imagen:
+  lee enlaces internos, enlaces oficiales, la URL del catálogo o un catálogo JSON completo.
+- **Actualización en línea** del catálogo desde el repositorio, con versión, fecha, origen
+  («Datos oficiales», «Actualizado en línea», «Cargado desde archivo») y aviso si falla la red.
+- **Modo sin conexión** con service worker al servirla por HTTPS o localhost (navegación
+  «red primero», recursos desde caché y catálogo guardado).
+- **Compartir mi avance** con la hoja del sistema (Web Share); si no está disponible, copia al
+  portapapeles o descarga un `.txt`. Nada se envía a ningún servidor.
+- **Señal real** con `navigator.onLine` y los eventos `online` / `offline`.
+- **Selector Castellano / Quechua / Aimara** persistente. Quechua y aimara están pendientes de
+  revisión con hablantes nativos: se muestra un aviso y el texto en castellano se marca con «¹».
+  No se inventan traducciones.
+- **Accesibilidad:** sin campos de escritura (solo selectores de archivo e imagen), objetivos
+  táctiles de 48 px o más, sin scroll horizontal desde 320 px y 0 violaciones de axe-core.
 
-## Límites
+## Límites (honestos)
 
-- **Demo:** no hay servidor, backend ni envío real de datos.
-- **Escaneo:** es una espera simulada; no usa la cámara.
-- **Voz:** usa el motor del teléfono. Si no hay voces en castellano instaladas, la app pasa a modo
-  guiado (resalta el texto a ritmo de lectura).
-- **Firma:** el APK está firmado con la clave de depuración estándar de Android. Sirve para instalar
-  y probar; para publicar hay que firmar con una clave propia.
+- **Convocatorias cerradas al corte.** Al 17 de diciembre de 2026 no se encontró una convocatoria
+  oficial abierta y verificable; las cuatro del catálogo figuran «Cerrada». Si se publica una
+  nueva, se actualiza `web/datos/catalogo.json` y la copia embebida `web/js/datos.js`.
+- **Cámara solo en contexto seguro** (https o localhost). En `file://` o sin permiso se explica y
+  se ofrece «Escanear una imagen» o «Cargar desde un archivo».
+- **Idiomas.** Quechua y aimara pendientes de traducción revisada por hablantes nativos.
+- **Voz.** Usa las voces instaladas en el dispositivo; no hay grabaciones de audio.
+- **Sin backend.** No hay cuentas, servidor ni envío de datos: todo se guarda en el propio
+  dispositivo (localStorage).
+- **Instalación.** Depende del navegador y exige HTTPS o localhost; si el navegador no ofrece el
+  diálogo, la app explica cómo instalarla desde el menú.
+- **GitHub Pages** no está activado; el repositorio público sirve el catálogo por
+  `raw.githubusercontent.com`, pero para instalar la app debe servirse por HTTPS.
 
-## Cómo se construye el APK
+## Equipo y créditos
 
-Requisitos: JDK 17 y Android SDK (platform 35 y build-tools 35).
-
-```powershell
-cd android
-.\gradlew.bat assembleRelease
-```
-
-El APK queda en `android/app/build/outputs/apk/release/app-release.apk`. Para actualizar el de
-entrega:
-
-```powershell
-Copy-Item android\app\build\outputs\apk\release\app-release.apk dist\Asistencia_Agropecuaria.apk
-```
-
-También puede abrir la carpeta `android/` en Android Studio y ejecutar «Run».
-
-La tarea `prepararWeb` copia `web/` a los assets de la app y agrega el puente de Android
-(`android/app/src/main/assets/web/js/android-puente.js`) antes de `js/reproductor.js`; la carpeta
-`web/` no se modifica.
+- **Equipo:** Ramos Castillo Jefry Edinson · Chambilla Chipana Hernan · Zapana Ccari Samuel Antony.
+- **Docente:** Ruelas Acero Donia Alizandra.
+- **Curso:** Interacción Humano-Computador — Universidad Nacional del Altiplano, Puno, 2026.
+- **Datos:** portales oficiales del Estado peruano (gob.pe); cada convocatoria enlaza su norma y
+  sus fuentes dentro de la app y en `web/datos/catalogo.json`.
+- **Tipografías:** Bricolage Grotesque y Manrope (SIL Open Font License), locales en `web/fuentes/`.
+- **Iconos:** SVG de trazo propio; iconos PNG de la app generados a partir del mismo sello.
+- **jsQR 1.4.0** (Apache-2.0), copia local en `web/js/vendor/jsQR.js`.
+- **Fotografías:** locales en `web/img/` con licencia libre (detalle y autoría en `web/README.md`).
 
 ## Documentación
 
-- `web/README.md`: detalle de la web (pantallas, almacenamiento, importación, accesibilidad y
-  pruebas).
+- `web/README.md`: detalle de la PWA (pantallas, funciones reales, datos, almacenamiento,
+  formato del catálogo, accesibilidad, verificación y créditos de las fotos).
