@@ -1,0 +1,66 @@
+plugins {
+    id "com.android.application"
+}
+
+// La web se toma de ../web y se copia a assets/web al compilar.
+def webOrigen = rootProject.file("../web")
+def webGenerada = layout.buildDirectory.dir("generated/webAssets")
+
+android {
+    namespace "pe.edu.unap.i27.asistencia"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "pe.edu.unap.i27.asistencia"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Firma de depuración estándar para que el APK de entrega se pueda instalar.
+            // Para publicar en una tienda hay que usar una clave propia.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main {
+            // android-puente.js vive en src/main/assets/web/js; la web se genera aquí.
+            assets.srcDirs += [webGenerada.get().asFile]
+        }
+    }
+}
+
+// Copia web/ a assets/web y agrega el puente de Android antes de reproductor.js.
+// La carpeta web/ original no se modifica.
+tasks.register("prepararWeb", Sync) {
+    from(webOrigen) {
+        exclude "README.md"
+    }
+    into(webGenerada.map { it.dir("web") })
+    doLast {
+        def indice = webGenerada.get().file("web/index.html").asFile
+        def html = indice.getText("UTF-8")
+        def etiqueta = '<script src="js/reproductor.js"></script>'
+        if (!html.contains("js/android-puente.js")) {
+            if (!html.contains(etiqueta)) {
+                throw new GradleException("No se encontró la etiqueta de reproductor.js en web/index.html")
+            }
+            html = html.replace(etiqueta, '<script src="js/android-puente.js"></script>\n  ' + etiqueta)
+            indice.setText(html, "UTF-8")
+        }
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn "prepararWeb"
+}

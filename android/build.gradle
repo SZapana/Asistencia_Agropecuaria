@@ -1,0 +1,4 @@
+// Plugins del proyecto Android. La versión de Gradle está fijada en gradle/wrapper.
+plugins {
+    id "com.android.application" version "8.9.3" apply false
+}

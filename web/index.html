@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-idioma="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Asistente de requisitos I27</title>
+  <meta name="description" content="Asistente de requisitos para productores agropecuarios: convocatorias, requisitos, aviso hablado y cartilla para imprimir. Funciona sin conexión.">
+  <meta name="theme-color" content="#0c2f24">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="marco" id="marco">
+    <header class="cabecera">
+      <div class="bar" id="barra">
+        <a class="bar-logo" href="#/inicio" data-t-aria="homeAria" aria-label="Ir al inicio">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19.5 4.5C11 4.5 5 9.5 5 17c0 .9.1 1.6.2 2.2C12 20 18.5 15 19.5 4.5z"/>
+            <path d="M5.2 19.2C8.5 14 12 10.8 16.5 8"/>
+          </svg>
+        </a>
+        <div class="bar-marca">
+          <p class="bar-titulo" data-t="brand">Asistente de requisitos</p>
+          <p class="bar-sub" data-t="brandSub">I27 · Productor agropecuario</p>
+        </div>
+        <nav class="nav-top" data-t-aria="navAria" aria-label="Navegación principal">
+          <a href="#/inicio" data-nav="inicio" data-t="navHome">Inicio</a>
+          <a href="#/convocatorias" data-nav="convocatorias" data-t="navCalls">Convocatorias</a>
+          <a href="#/requisitos" data-nav="requisitos" data-t="navReq">Requisitos</a>
+          <a href="#/avance" data-nav="avance" data-t="navMine">Mi avance</a>
+          <a href="#/agencia" data-nav="agencia" data-t="navAgency">Agencia</a>
+        </nav>
+        <div class="bar-idioma">
+          <div class="lang" role="group" data-t-aria="langGroup" aria-label="Idioma de la interfaz">
+            <button type="button" data-lang="es" data-t-noloc="langEs" aria-pressed="true">Castellano</button>
+            <button type="button" data-lang="qu" data-t-noloc="langQu" aria-pressed="false">Quechua</button>
+            <button type="button" data-lang="ay" data-t-noloc="langAy" aria-pressed="false">Aimara</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="pend-banner" id="pendBanner" role="status" hidden>
+      <p><span class="pend-sup" aria-hidden="true">¹</span> <span id="pendTexto"></span></p>
+    </div>
+
+    <main class="contenido" id="contenido" tabindex="0">
+      <noscript>
+        <p>Active JavaScript en su navegador para usar el asistente de requisitos.</p>
+      </noscript>
+    </main>
+
+    <nav class="tabbar" data-t-aria="navAria" aria-label="Navegación principal">
+      <a href="#/convocatorias" data-tab="convocatorias">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span data-t="navCalls">Convoca&shy;torias</span>
+      </a>
+      <a href="#/requisitos" data-tab="requisitos">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        <span data-t="navReq">Requisitos</span>
+      </a>
+      <a href="#/avance" data-tab="avance">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 4h8v4H8z"/><path d="M9 14l2.2 2.2 4.3-4.6"/></svg>
+        <span data-t="navMine">Mi avance</span>
+      </a>
+      <a href="#/agencia" data-tab="agencia">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 12h1.6M12.4 12H14M10 16h1.6M12.4 16H14"/></svg>
+        <span data-t="navAgency">Agencia</span>
+      </a>
+    </nav>
+
+    <div class="aviso-flotante" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="printRoot" aria-hidden="true"></div>
+  <input type="file" id="fileImport" accept=".json,application/json" hidden>
+
+  <script src="js/iconos.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/reproductor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
