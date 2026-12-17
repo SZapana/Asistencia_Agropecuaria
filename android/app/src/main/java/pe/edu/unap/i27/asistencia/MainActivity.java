@@ -55,7 +55,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private static final String TAG = "I27";
     private static final String INICIO = "file:///android_asset/web/index.html";
     private static final int PETICION_ARCHIVO = 4101;
-    private static final int COLOR_FONDO = Color.parseColor("#F1F7F2");
+    private static final int COLOR_FONDO = Color.parseColor("#F2F0FA");
 
     private WebView webView;
     private ValueCallback<Uri[]> esperaArchivo;

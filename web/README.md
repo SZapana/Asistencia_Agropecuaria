@@ -39,19 +39,22 @@ externas; tampoco es una PWA instalable.
    (lectura simulada de 1,6 s + 0,7 s, cancelable al cambiar de vista) y «Cargar desde un archivo»
    (abre el selector de archivos del sistema; no hay campos de escritura ni teclado). La portada
    lleva una foto local de flores de papa y, al pie, los créditos de las seis fotos.
-2. **Convocatorias (`#/convocatorias`)** muestra una tarjeta por convocatoria con una foto temática
-   si pertenece al catálogo de ejemplo (las importadas no llevan foto), número, título, entidad,
-   «Dónde acudir: <lugar>», fecha límite, días restantes y una etiqueta de estado con icono
-   y palabra (requisitos completos / falta 1 / faltan N). Cada tarjeta lleva a **Requisitos** o al
-   reproductor de **Escuchar aviso**.
-3. **Requisitos (`#/requisitos/:id`)** presenta el resumen dinámico («Le falta 1 requisito» /
-   «Requisitos completos») y filas marcables de un toque con estado **OK** o **FALTA** (color + icono
-   + palabra). Las marcas quedan en este celular.
-4. **Escuchar (`#/escuchar/:id/notice` o `/list`)** es un reproductor con degradado verde, duración
-   estimada, barra de avance, tiempo, botón principal grande «Escuchar» / «Pausar», botón «Volver a
-   empezar» y la lista de segmentos, resaltando el que se está leyendo.
-5. **Cartilla (`#/cartilla/:id`)** muestra la hoja A4 con requisitos numerados, casillas para marcar
-   a mano, fecha límite, «Dónde acudir» y sede. «Imprimir o guardar la hoja» imprime solo la hoja.
+2. **Convocatorias (`#/convocatorias`)** muestra tarjetas tipo póster, una por convocatoria, con una
+   foto temática si pertenece al catálogo de ejemplo (las importadas llevan una portada gráfica con
+   su número), insignia «N.º 014», título, entidad, «Dónde acudir: <lugar>», bloque de plazo con el
+   día en grande, días restantes y una etiqueta de estado con icono y palabra (requisitos completos /
+   falta 1 / faltan N). Cada tarjeta lleva a **Requisitos** o al reproductor de **Escuchar aviso**.
+3. **Requisitos (`#/requisitos/:id`)** abre con una cabecera índigo y el plazo destacado; debajo, una
+   barra de resumen dinámica que nombra lo que falta («Le falta 1 requisito» + «Falta: Copia de RUC»
+   / «Requisitos completos») y filas grandes marcables de un toque con casilla, número y píldora
+   **OK** o **FALTA** (color + icono + palabra). Las marcas quedan en este celular al instante.
+4. **Escuchar (`#/escuchar/:id/notice` o `/list`)** es un reproductor en tarjeta índigo con barras
+   animadas al reproducir, duración estimada, barra de avance, tiempo, botón principal grande
+   «Escuchar» / «Pausar», botón «Volver a empezar» y la lista de segmentos con la marca «Leyendo
+   ahora» en el párrafo activo.
+5. **Cartilla (`#/cartilla/:id`)** muestra la hoja A4 con cabecera de marca, requisitos numerados con
+   casillas para marcar a mano, fecha límite, «Dónde acudir» y sede. «Imprimir o guardar la hoja»
+   imprime solo la hoja.
 6. **Mi avance (`#/avance`)** recuerda que todo queda guardado en el celular, abre con una banda
    fotográfica de un campo de quinua en Perú y muestra lo marcado
    por convocatoria, el estado con señal / sin señal (simulado) y los controles de demostración:
@@ -74,7 +77,7 @@ externas; tampoco es una PWA instalable.
   Requisitos, Mi avance y Agencia) y la barra inferior se oculta; en el celular la barra inferior
   ocupa cuatro pestañas: Convocatorias, Requisitos, Mi avance y Agencia.
 - El selector de idioma (Castellano / Quechua / Aimara) está en la cabecera y conserva la vista
-  actual. En quechua y aimara aparece un aviso ámbar corto arriba del contenido.
+  actual. En quechua y aimara aparece un aviso coral corto arriba del contenido.
 
 ## Carga e importación (sin servidor)
 
@@ -99,7 +102,7 @@ externas; tampoco es una PWA instalable.
   marca como «Catálogo de ejemplo»; la nota de que es ficticio aparece en Inicio, en la cartilla y en
   los créditos.
 - **Quechua y aimara.** No hay traducciones auténticas revisadas por hablantes nativos. Al elegir un
-  idioma distinto del castellano se muestra un aviso ámbar, todo el texto pendiente se muestra en
+  idioma distinto del castellano se muestra un aviso coral, todo el texto pendiente se muestra en
   castellano con el marcador «¹» (también los datos del catálogo y los encabezados) y
   `<html lang="es">` se mantiene a propósito. Los únicos textos que no se traducen son los nombres
   de los idiomas.
@@ -114,18 +117,18 @@ externas; tampoco es una PWA instalable.
   Son ilustrativas y no corresponden a las convocatorias ficticias; cada una lleva autor, licencia
   y enlace a la fuente en los créditos de Inicio (CC0 1.0 o CC BY-SA 3.0 / 4.0). Los enlaces a
   Wikimedia Commons, StockSnap y Creative Commons son la única salida a sitios externos y solo se
-  abren si se pulsan: la página no carga recursos externos. Se usan además la fuente local Manrope
-  y los iconos SVG propios.
+  abren si se pulsan: la página no carga recursos externos. Se usan además las fuentes locales
+  Bricolage Grotesque y Manrope y los iconos SVG propios.
 
 ## Estructura
 
 ```
 web/
-├── index.html                  Marco común: cabecera con enlaces superiores, aviso de idioma, contenido, barra móvil
-├── estilos.css                 Sistema visual «Fresco», responsive, foco, movimiento reducido e impresión
-├── favicon.svg                 Icono de la hoja
+├── index.html                  Marco común: cabecera índigo, selector de idioma, contenido, barra móvil
+├── estilos.css                 Sistema visual «Sol y tierra», responsive, foco, movimiento reducido e impresión
+├── favicon.svg                 Sello amarillo con palomita sobre tinta índigo
 ├── js/
-│   ├── iconos.js               30 iconos SVG de trazo propio + helpers I27.ico / I27.svg
+│   ├── iconos.js               Iconos SVG de trazo propio + helpers I27.ico / I27.logoHTML
 │   ├── datos.js                Catálogo base, fechas, escape y validador del catálogo importado
 │   ├── vistas.js               Textos T_ES y vistas HTML de las siete pantallas
 │   ├── reproductor.js          Reproductor con SpeechSynthesis + modo guiado por tiempo
@@ -133,7 +136,8 @@ web/
 ├── datos/
 │   └── convocatorias_v2_ejemplo.json   Catálogo de ejemplo (3 convocatorias) para probar la carga
 ├── fuentes/
-│   └── manrope-var.woff2       Manrope variable 400–800 (SIL Open Font License)
+│   ├── bricolage-grotesque-var.woff2   Bricolage Grotesque variable (SIL Open Font License)
+│   └── manrope-var.woff2               Manrope variable 400–800 (SIL Open Font License)
 └── img/
     ├── hero-campo.webp         Portada (flores de papa)
     ├── conv-pasto.webp         Convocatoria 014 (colinas con pasto)
@@ -193,55 +197,60 @@ Para una prueba rápida puede usarse `datos/convocatorias_v2_ejemplo.json` (tres
 
 ## Diseño y accesibilidad
 
-- **Tema «Fresco»:** fondo menta muy claro (`#F1F7F2`) con halos suaves, tarjetas blancas
-  redondeadas (radios de 20 a 28 px) con sombra suave, verde hoja (`#2E8B45`) en degradado hacia
-  verde profundo (`#1F6B35`), etiquetas menta (`#E3F3E6`) y ámbar suave para lo pendiente. Botones
-  en píldora (radio 999 px): principales con degradado verde y texto blanco, secundarios blancos con
-  borde verde de 2 px. Cabecera blanca translúcida con enlaces en píldora en escritorio y barra
-  inferior blanca translúcida en el celular. Sin marco de teléfono ni hojas decorativas.
-- **Fotos:** portada a sangre con velo verde oscuro para mantener legible el texto; foto de
-  cabecera en las tres tarjetas de ejemplo (a todo el ancho también en el celular); bandas
-  fotográficas con pie de crédito en Mi avance y en la vista de la agencia. Todas son locales, con
-  ancho y alto declarados, texto alternativo descriptivo (vacío solo en la portada, que es
-  decorativa) y carga diferida salvo la portada.
-- **Tipografía local:** Manrope variable (400–800) para toda la interfaz, alojada en `fuentes/`.
-  La hoja imprimible de la cartilla conserva una pila serif documental del sistema.
-- **Tamaños:** todo texto visible mide **16 px o más** (cuerpo 17 px, entradilla 19 px, títulos
-  entre 24 y 56 px según el ancho).
-- **Toque:** objetivos táctiles de **52 px o más** (principales 56–60 px), separados por **12 px o
-  más** entre controles.
-- **Doble codificación:** cada estado usa color + icono + palabra (por ejemplo «ok» con visto y
-  «falta» con alerta).
-- **Una columna en móvil**, sin scroll horizontal entre 320 px y 1440 px; en escritorio la web ocupa
-  todo el ancho con composiciones de dos columnas y la navegación superior. La barra inferior solo
-  aparece en pantallas de menos de 900 px.
-- **Foco visible:** contorno azul `#0B63C5` en superficies claras y amarillo `#FFE08A` dentro del
-  reproductor. `prefers-reduced-motion` desactiva animaciones y transiciones.
-- **Impresión:** `@media print` imprime solo `#printRoot .hoja` en A4 (una página).
+- **Concepto «Sol y tierra» (editorial andino contemporáneo):** tinta índigo (`#17123F`) en
+  cabecera, héroe, reproductor, panel de agencia y barra inferior; fondo lavanda claro (`#F2F0FA`);
+  tarjetas blancas con borde de 2 px y **sombra dura desplazada** (sin desenfoques); amarillo sol
+  (`#FFC83D`) para la acción principal y el plazo; turquesa (`#0A756B` / `#19C3AE`) para enlaces,
+  acentos y lo completado; coral (`#FF7A59` / `#C9462C`) para lo que falta. Radios de 16 a 28 px.
+  Portada con titular grande, foto en arco con sol amarillo, sello «Sin conexión» y una
+  mini-tarjeta de muestra OK/FALTA; franja de escalones de color bajo el héroe. Es una identidad
+  nueva, sin relación con el prototipo anterior ni con el tema verde anterior.
+- **Fotos:** portada en arco dentro del héroe; foto de cabecera en las tres tarjetas de ejemplo;
+  bandas fotográficas con pie de crédito en Mi avance y en la vista de la agencia. Todas son
+  locales, con ancho y alto declarados, texto alternativo descriptivo (vacío solo en la portada,
+  que es decorativa) y carga diferida salvo la portada.
+- **Tipografía local:** Bricolage Grotesque variable para títulos y cifras, y Manrope variable
+  (400–800) para el texto; ambas alojadas en `fuentes/`. La hoja de la cartilla usa la misma pareja
+  para verse igual en pantalla y en papel.
+- **Tamaños:** cuerpo 18 px, entradillas 19 px, títulos de 30 a 66 px según el ancho; etiquetas,
+  píldoras y créditos entre 12,5 y 16,5 px.
+- **Toque:** botones principales de 56 a 64 px; filas de requisitos de 74 px de alto; pestañas
+  inferiores de 62 px; botones pequeños y selector de idioma de 48 px como mínimo.
+- **Doble codificación:** cada estado usa color + icono + palabra (por ejemplo «OK» con visto y
+  «FALTA» con alerta); el plazo se repite con día, mes, fecha completa y días restantes.
+- **Una columna en móvil**, sin scroll horizontal desde 320 px; en escritorio la web ocupa todo el
+  ancho con composiciones de dos o tres columnas y navegación superior. La barra inferior de cuatro
+  pestañas solo aparece por debajo de 900 px.
+- **Foco visible:** contorno azul `#1D4ED8` en superficies claras y amarillo `#FFC83D` en cabecera,
+  héroe, reproductor y panel de agencia. `prefers-reduced-motion` desactiva animaciones y
+  transiciones.
+- **Impresión:** `@media print` oculta la app e imprime solo `#printRoot .hoja` en A4 (una página).
 - **Sin campos de escritura:** el único control de formulario es `#fileImport` (tipo archivo,
   oculto). No hay `input` de texto, `textarea` ni `contenteditable`.
 
 ## Verificación
 
-- Pruebas con Edge + Playwright: **167** comprobaciones de núcleo (`web_pruebas_core.json`), **171**
-  de accesibilidad y responsive (`web_pruebas_extra.json`), **12** en `file://` y 8 de la
-  comprobación del ejemplo de este README. Todas en verde.
-- Auditoría **axe-core 4.14.1**: **0 violaciones** en **29 pantallas** (escritorio 1440 y 1024,
-  móvil 390 y 320; quechua y aimara, sin señal, catálogo importado y error de archivo). El chequeo
+- Pruebas del rediseño con Edge + Playwright: las siete rutas a 1440, 390 y 360 px sin errores de
+  consola ni scroll horizontal; a 320 y 360 px sin desbordes y con todos los controles visibles de
+  48 px o más. Se probaron el escaneo simulado, la importación válida e inválida, las marcas
+  persistentes, el resumen dinámico, el reproductor (Escuchar / Pausar / Volver a empezar), el
+  selector de idioma, los controles de «Mi avance» y la bitácora.
+- Auditoría **axe-core 4.14.1**: **0 violaciones** en **30 pantallas** (escritorio 1440 y móvil 390;
+  nueve rutas, quechua, sin señal, catálogo importado y error de archivo). El chequeo
   `color-contrast` queda como «incompleto» en fondos con degradado; los pares de color se
-  verificaron aparte (≥ 4.5:1 en texto normal y ≥ 3:1 en texto grande).
-- La cartilla se exportó a PDF A4 de **una sola página**.
-- Las evidencias de esas pruebas (capturas `web_*.png`, `web_cartilla_impresion.pdf`,
-  `web_pruebas_core.json`, `web_pruebas_extra.json` y `axe_web.json`) no forman parte de este
-  repositorio.
+  verificaron aparte (≥ 4.5:1 en texto normal y ≥ 3:1 en cifras grandes).
+- La cartilla se exportó a PDF A4 de **una sola página** (794 × 1123 px a 96 ppp).
+- Las evidencias de esas pruebas (capturas y PDF) se guardan fuera del repositorio.
 
 ## Créditos
 
 - **Equipo:** Ramos Castillo Jefry Edinson · Chambilla Chipana Hernan · Zapana Ccari Samuel Antony.
 - **Docente:** Ruelas Acero Donia Alizandra.
 - **Curso:** Interacción Humano-Computador — Universidad Nacional del Altiplano, Puno, 2026.
-- **Tipografía:** Manrope (SIL Open Font License), servida en local desde `fuentes/`.
-- **Iconografía:** iconos SVG de trazo propio.
+- **Tipografías:** Bricolage Grotesque y Manrope (SIL Open Font License), servidas en local desde
+  `fuentes/`.
+- **Iconografía:** iconos SVG de trazo propio; el icono de la app y el favicon son un sello amarillo
+  con palomita sobre tinta índigo y un punto turquesa.
 - **Fotografías** (locales en `img/`, recortadas y convertidas a WebP; se conservan sus licencias):
   - «Potato Flower on the field» — [Ezhuttukari](https://commons.wikimedia.org/wiki/File:Potato_Flower_on_the_field.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (portada).
   - «Green Hills» — [Matt Bango](https://stocksnap.io/photo/green-hills-ZHEWN9GFT7), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (Convocatoria 014).

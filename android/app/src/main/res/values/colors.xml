@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fondo">#F1F7F2</color>
-    <color name="verde">#1F6B35</color>
-    <color name="verde_oscuro">#0C2F24</color>
+    <color name="fondo">#F2F0FA</color>
+    <color name="tinta">#17123F</color>
+    <color name="amarillo">#FFC83D</color>
+    <color name="turquesa">#0A756B</color>
 </resources>

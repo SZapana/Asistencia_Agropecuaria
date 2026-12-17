@@ -2,11 +2,11 @@
 <resources>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/fondo</item>
-        <item name="android:colorPrimary">@color/verde</item>
-        <item name="android:colorPrimaryDark">@color/verde_oscuro</item>
-        <item name="android:colorAccent">@color/verde</item>
-        <item name="android:statusBarColor">@color/verde_oscuro</item>
-        <item name="android:navigationBarColor">@color/verde_oscuro</item>
+        <item name="android:colorPrimary">@color/tinta</item>
+        <item name="android:colorPrimaryDark">@color/tinta</item>
+        <item name="android:colorAccent">@color/amarillo</item>
+        <item name="android:statusBarColor">@color/tinta</item>
+        <item name="android:navigationBarColor">@color/tinta</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Asistente de requisitos I27</title>
-  <meta name="description" content="Asistente de requisitos para productores agropecuarios: convocatorias, requisitos, aviso hablado y cartilla para imprimir. Funciona sin conexión.">
-  <meta name="theme-color" content="#0c2f24">
+  <title>Asistencia Agropecuaria · I27</title>
+  <meta name="description" content="Asistencia Agropecuaria: convocatorias, requisitos, aviso hablado y cartilla para imprimir. Funciona sin conexión y sin escribir nada.">
+  <meta name="theme-color" content="#17123F">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
 </head>
@@ -14,17 +14,24 @@
 
   <div class="marco" id="marco">
     <header class="cabecera">
-      <div class="bar" id="barra">
-        <a class="bar-logo" href="#/inicio" data-t-aria="homeAria" aria-label="Ir al inicio">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M19.5 4.5C11 4.5 5 9.5 5 17c0 .9.1 1.6.2 2.2C12 20 18.5 15 19.5 4.5z"/>
-            <path d="M5.2 19.2C8.5 14 12 10.8 16.5 8"/>
-          </svg>
-        </a>
-        <div class="bar-marca">
-          <p class="bar-titulo" data-t="brand">Asistente de requisitos</p>
-          <p class="bar-sub" data-t="brandSub">I27 · Productor agropecuario</p>
+      <div class="cab-inner">
+        <div class="cab-fila">
+          <a class="marca" href="#/inicio">
+            <span class="marca-sello" aria-hidden="true">
+              <svg viewBox="0 0 44 44" focusable="false">
+                <rect x="1.6" y="1.6" width="40.8" height="40.8" rx="13" fill="#FFC83D" stroke="#17123F" stroke-width="2.6"/>
+                <path d="M11.5 22.5l7.6 7.6L32.5 13" fill="none" stroke="#17123F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32.2" cy="30.4" r="3.1" fill="#0A756B"/>
+              </svg>
+            </span>
+            <span class="marca-txt">
+              <strong data-t="brand">Asistencia Agropecuaria</strong>
+              <small data-t="brandSub">Guía de requisitos · I27</small>
+            </span>
+          </a>
+          <span class="cab-sello" aria-hidden="true">I27</span>
         </div>
+
         <nav class="nav-top" data-t-aria="navAria" aria-label="Navegación principal">
           <a href="#/inicio" data-nav="inicio" data-t="navHome">Inicio</a>
           <a href="#/convocatorias" data-nav="convocatorias" data-t="navCalls">Convocatorias</a>
@@ -32,7 +39,8 @@
           <a href="#/avance" data-nav="avance" data-t="navMine">Mi avance</a>
           <a href="#/agencia" data-nav="agencia" data-t="navAgency">Agencia</a>
         </nav>
-        <div class="bar-idioma">
+
+        <div class="cab-lang">
           <div class="lang" role="group" data-t-aria="langGroup" aria-label="Idioma de la interfaz">
             <button type="button" data-lang="es" data-t-noloc="langEs" aria-pressed="true">Castellano</button>
             <button type="button" data-lang="qu" data-t-noloc="langQu" aria-pressed="false">Quechua</button>
@@ -46,16 +54,16 @@
       <p><span class="pend-sup" aria-hidden="true">¹</span> <span id="pendTexto"></span></p>
     </div>
 
-    <main class="contenido" id="contenido" tabindex="0">
+    <main class="contenido" id="contenido" tabindex="-1">
       <noscript>
-        <p>Active JavaScript en su navegador para usar el asistente de requisitos.</p>
+        <p>Active JavaScript en su navegador para usar Asistencia Agropecuaria.</p>
       </noscript>
     </main>
 
     <nav class="tabbar" data-t-aria="navAria" aria-label="Navegación principal">
       <a href="#/convocatorias" data-tab="convocatorias">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-        <span data-t="navCalls">Convoca&shy;torias</span>
+        <span data-t="navCalls">Convocatorias</span>
       </a>
       <a href="#/requisitos" data-tab="requisitos">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>

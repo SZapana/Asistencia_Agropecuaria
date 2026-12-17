@@ -43,7 +43,9 @@ Abra `web/index.html` con doble clic (Chrome o Edge). No necesita servidor ni in
 - Tres convocatorias de ejemplo (014, 015 y 016) e importación de catálogos `.json` (máximo 512 KB).
 - Selector Castellano / Quechua / Aimara. Quechua y aimara aún no tienen traducción revisada: se
   muestra un aviso y el texto queda en castellano.
-- Sin permiso de INTERNET: el HTML, CSS, JS, las fotos y la fuente van dentro del APK.
+- Identidad visual propia («Sol y tierra»): tinta índigo, amarillo sol, turquesa y coral, con
+  Bricolage Grotesque y Manrope locales, e icono de app a juego.
+- Sin permiso de INTERNET: el HTML, CSS, JS, las fotos y las fuentes van dentro del APK.
 
 ## Límites
 

@@ -127,6 +127,14 @@
     return "El plazo ya cerró";
   };
 
+  const MESES_CORTOS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+
+  /** "2027-03-15" -> { dia: "15", mes: "marzo", mesCorto: "MAR", anio: "2027" } */
+  I27.partesFecha = function (iso) {
+    const [a, m, d] = iso.split("-").map(Number);
+    return { dia: String(d), mes: MESES[m - 1], mesCorto: MESES_CORTOS[m - 1], anio: String(a) };
+  };
+
   I27.fechaHoraCorta = function (valor) {
     const f = valor ? new Date(valor) : new Date();
     if (isNaN(f.getTime())) return String(valor || "");

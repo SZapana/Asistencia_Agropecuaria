@@ -4,22 +4,21 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="1.5"
-        android:scaleY="1.5"
-        android:translateX="5.25"
-        android:translateY="5.25">
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="3.2"
-            android:strokeLineJoin="round"
-            android:pathData="M50,13 C29,13 15,24 15,41 c0,2 0.2,3.6 0.5,4.9 C31,48 45,37 50,13 z" />
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="3.2"
-            android:strokeLineCap="round"
-            android:pathData="M15.8,45.8 C22.5,35 30,28 40,22.5" />
-    </group>
+    <!-- Sello amarillo con palomita de tinta y punto turquesa (zona segura central). -->
+    <path
+        android:fillColor="#FFC83D"
+        android:strokeColor="#17123F"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M44,30 L64,30 A14,14 0 0 1 78,44 L78,64 A14,14 0 0 1 64,78 L44,78 A14,14 0 0 1 30,64 L30,44 A14,14 0 0 1 44,30 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#17123F"
+        android:strokeWidth="6.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M41.5,54.5 L50.2,63.2 L67,44.6" />
+    <path
+        android:fillColor="#0A756B"
+        android:pathData="M66.4,67.6 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0" />
 </vector>

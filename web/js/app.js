@@ -354,23 +354,14 @@
 
     btn.classList.toggle("ok", nuevo);
     btn.setAttribute("aria-pressed", nuevo ? "true" : "false");
+    const caja = btn.querySelector(".req-caja");
+    if (caja) caja.innerHTML = nuevo ? I27.ico("check") : "";
     const est = btn.querySelector(".req-estado");
     if (est) {
-      est.innerHTML = '<span aria-hidden="true">' + I27.ico(nuevo ? "check" : "alerta") + '</span>' +
-        I27.html(nuevo ? "stateOk" : "stateFalta");
+      est.innerHTML = I27.ico(nuevo ? "check" : "alerta") + '<span>' + I27.html(nuevo ? "stateOk" : "stateFalta") + '</span>';
     }
 
-    const res = document.getElementById("resumenReq");
-    if (res) {
-      const ok = falta <= 0;
-      res.classList.toggle("ok", ok);
-      const icoHost = document.getElementById("resumenIco");
-      if (icoHost) icoHost.innerHTML = I27.ico(ok ? "check-cuadro" : "alerta");
-      const tx = document.getElementById("resumenTexto");
-      if (tx) tx.innerHTML = I27.html(ok ? "resumenOk" : (falta === 1 ? "resumenFaltaUno" : "resumenFaltaVarios"), { n: Math.max(0, falta) });
-      const sb = document.getElementById("resumenSub");
-      if (sb) sb.innerHTML = I27.html(ok ? "resumenSubOk" : "resumenSubFalta");
-    }
+    I27.pintarResumen(document.getElementById("resumenReq"), c, m);
 
     const chipHost = document.getElementById("chipConv");
     if (chipHost) chipHost.innerHTML = I27.chipConv(c, hechos, total);
