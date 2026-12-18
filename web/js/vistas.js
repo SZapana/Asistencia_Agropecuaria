@@ -107,6 +107,27 @@
     fileBig: "El archivo ocupa más de 512 KB. Use un catálogo más liviano.",
     s0view: "Ver convocatorias",
 
+    /* Inicio · fila de servicios */
+    servKicker: "Tres formas, cero teclado",
+    servTitle: "Elija cómo quiere cargar su convocatoria",
+    servQrTxt: "Apunte la cámara al código QR del papel o de la pantalla.",
+    servImgTxt: "¿Le mandaron una foto del código? Ábrela y la leemos por usted.",
+    servFileTxt: "Tenga a mano el archivo que le entregó la entidad.",
+    servVerTxt: "Las cuatro convocatorias oficiales con sus requisitos, una por una.",
+
+    /* Inicio · sobre los datos */
+    aboutKicker: "De dónde salen los datos",
+    aboutTitle: "Portales oficiales, revisados uno por uno",
+    aboutText: "Cada convocatoria sale de páginas oficiales del Estado peruano (gob.pe) y conserva su enlace y su norma. Si el plazo está cerrado, se muestra cerrado: nada se inventa.",
+    why1t: "Funciona sin conexión",
+    why1: "Último catálogo guardado en el celular, incluso sin internet.",
+    why2t: "Sin escribir nada",
+    why2: "Ni letras ni números: todo se resuelve tocando.",
+    why3t: "Aviso hablado",
+    why3: "Escuche cada requisito en voz alta antes de salir.",
+    why4t: "Cartilla para llevar",
+    why4: "Descargue sus requisitos en una sola página A4.",
+
     /* Banda final de inicio */
     ctaKicker: "Empiece por una convocatoria",
     ctaTitle: "Lleve su cartilla lista antes de salir",
@@ -638,19 +659,8 @@
           '<h1 id="tInicio">' + I27.html("s0titleA") + ' <span class="resalte">' + I27.html("s0titleB") + '</span></h1>' +
           '<p class="hero-lead">' + I27.html("s0lead") + '</p>' +
           '<div class="hero-acciones">' +
-            '<button type="button" class="btn btn-primario btn-grande" id="btnScan" data-action="escanear">' + I27.ico("escaneo") + '<span>' + I27.html("s0scan") + '</span></button>' +
-            '<button type="button" class="btn btn-contorno btn-grande" id="btnScanImg" data-action="escanear-imagen">' + I27.ico("imagen") + '<span>' + I27.html("s0scanImg") + '</span></button>' +
-            '<button type="button" class="btn btn-contorno btn-grande" id="btnFile" data-action="archivo">' + I27.ico("archivo") + '<span>' + I27.html("s0file") + '</span></button>' +
+            '<a class="btn btn-primario btn-grande" href="#/convocatorias"><span>' + I27.html("s0view") + '</span>' + I27.ico("flecha") + '</a>' +
           '</div>' +
-          '<p class="hero-nota">' + I27.ico("info") + '<span>' + I27.html("s0scanNote") + '</span></p>' +
-          '<div id="scanBox" class="scan-box" hidden>' +
-            '<div class="scan-cuerpo">' +
-              '<video id="qrVideo" class="scan-video" playsinline muted hidden aria-label="' + I27.escapar(I27.txt("scanVideoAria")) + '"></video>' +
-              '<p class="scan-msg" id="scanMsg" role="status" aria-live="polite"></p>' +
-              '<button type="button" class="btn btn-contorno btn-sm" id="btnScanStop" data-action="detener-camara" hidden>' + I27.ico("camara") + '<span>' + I27.html("s0scanStop") + '</span></button>' +
-            '</div>' +
-          '</div>' +
-          '<div id="importMsg" aria-live="polite"></div>' +
         '</div>' +
         '<div class="hero-arte" aria-hidden="true">' +
           '<figure class="hero-foto"><img src="img/hero-campo.webp" alt="" width="1400" height="932" decoding="async" fetchpriority="high"></figure>' +
@@ -664,12 +674,76 @@
         '</div>' +
       '</div>' +
 
+      /* ---------- Fila de servicios: las cuatro formas de entrar ---------- */
+      '<section class="servicios" aria-labelledby="tServ">' +
+        '<div class="seccion-cab seccion-cab--centro">' +
+          '<p class="kicker">' + I27.html("servKicker") + '</p>' +
+          '<h2 id="tServ">' + I27.html("servTitle") + '</h2>' +
+        '</div>' +
+        '<ul class="serv-grid">' +
+          '<li class="serv serv--qr">' +
+            '<span class="serv-illo" aria-hidden="true">' + I27.ico("escaneo") + '</span>' +
+            '<h3>' + I27.html("s0scan") + '</h3>' +
+            '<p>' + I27.html("servQrTxt") + '</p>' +
+            '<button type="button" class="serv-btn" id="btnScan" data-action="escanear" aria-label="' + I27.escapar(I27.txt("s0scan")) + '">' + I27.ico("flecha") + '</button>' +
+          '</li>' +
+          '<li class="serv serv--img">' +
+            '<span class="serv-illo" aria-hidden="true">' + I27.ico("imagen") + '</span>' +
+            '<h3>' + I27.html("s0scanImg") + '</h3>' +
+            '<p>' + I27.html("servImgTxt") + '</p>' +
+            '<button type="button" class="serv-btn" id="btnScanImg" data-action="escanear-imagen" aria-label="' + I27.escapar(I27.txt("s0scanImg")) + '">' + I27.ico("flecha") + '</button>' +
+          '</li>' +
+          '<li class="serv serv--file">' +
+            '<span class="serv-illo" aria-hidden="true">' + I27.ico("archivo") + '</span>' +
+            '<h3>' + I27.html("s0file") + '</h3>' +
+            '<p>' + I27.html("servFileTxt") + '</p>' +
+            '<button type="button" class="serv-btn" id="btnFile" data-action="archivo" aria-label="' + I27.escapar(I27.txt("s0file")) + '">' + I27.ico("flecha") + '</button>' +
+          '</li>' +
+          '<li class="serv serv--ver">' +
+            '<span class="serv-illo" aria-hidden="true">' + I27.ico("lista") + '</span>' +
+            '<h3>' + I27.html("s0view") + '</h3>' +
+            '<p>' + I27.html("servVerTxt") + '</p>' +
+            '<a class="serv-btn" href="#/convocatorias" aria-label="' + I27.escapar(I27.txt("s0view")) + '">' + I27.ico("flecha") + '</a>' +
+          '</li>' +
+        '</ul>' +
+        '<div class="serv-panel">' +
+          '<p class="hero-nota">' + I27.ico("info") + '<span>' + I27.html("s0scanNote") + '</span></p>' +
+          '<div id="scanBox" class="scan-box" hidden>' +
+            '<div class="scan-cuerpo">' +
+              '<video id="qrVideo" class="scan-video" playsinline muted hidden aria-label="' + I27.escapar(I27.txt("scanVideoAria")) + '"></video>' +
+              '<p class="scan-msg" id="scanMsg" role="status" aria-live="polite"></p>' +
+              '<button type="button" class="btn btn-contorno btn-sm" id="btnScanStop" data-action="detener-camara" hidden>' + I27.ico("camara") + '<span>' + I27.html("s0scanStop") + '</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="importMsg" aria-live="polite"></div>' +
+        '</div>' +
+      '</section>' +
+
       '<div class="franja-stats">' +
         '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("agencia") + '</span><div><b>' + n + '</b><span class="stat-item-txt">' + I27.html("statConvs") + '</span></div></div>' +
         '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("lista") + '</span><div><b>' + totalReq + '</b><span class="stat-item-txt">' + I27.html("statReq") + '</span></div></div>' +
         '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("calendario") + '</span><div><b>' + abiertas + '</b><span class="stat-item-txt">' + I27.html("statOpen") + '</span></div></div>' +
         '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("archivo") + '</span><div><b>v' + I27.escapar(cat.version) + '</b><span class="stat-item-txt">' + I27.html("statVersion") + '</span></div></div>' +
       '</div>' +
+
+      /* ---------- Sobre los datos: foto + texto + mini-ventajas ---------- */
+      '<section class="about" aria-labelledby="tAbout">' +
+        '<div class="about-media">' +
+          '<figure class="about-foto"><img src="img/agencia-quinua.webp" alt="" width="1280" height="960" loading="lazy" decoding="async"></figure>' +
+          '<span class="about-sticker">' + I27.ico("check") + '<span>' + I27.html("catOficial") + '</span></span>' +
+        '</div>' +
+        '<div class="about-txt">' +
+          '<p class="kicker">' + I27.html("aboutKicker") + '</p>' +
+          '<h2 id="tAbout">' + I27.html("aboutTitle") + '</h2>' +
+          '<p class="about-lead">' + I27.html("aboutText") + '</p>' +
+          '<ul class="why">' +
+            '<li><span class="why-ico" aria-hidden="true">' + I27.ico("nube") + '</span><div><b>' + I27.html("why1t") + '</b><p>' + I27.html("why1") + '</p></div></li>' +
+            '<li><span class="why-ico" aria-hidden="true">' + I27.ico("toque") + '</span><div><b>' + I27.html("why2t") + '</b><p>' + I27.html("why2") + '</p></div></li>' +
+            '<li><span class="why-ico" aria-hidden="true">' + I27.ico("altavoz") + '</span><div><b>' + I27.html("why3t") + '</b><p>' + I27.html("why3") + '</p></div></li>' +
+            '<li><span class="why-ico" aria-hidden="true">' + I27.ico("cartilla") + '</span><div><b>' + I27.html("why4t") + '</b><p>' + I27.html("why4") + '</p></div></li>' +
+          '</ul>' +
+        '</div>' +
+      '</section>' +
 
       '<section class="bloque" aria-labelledby="tComo">' +
         '<div class="seccion-cab">' +
