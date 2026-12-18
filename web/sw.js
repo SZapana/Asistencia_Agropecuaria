@@ -10,7 +10,7 @@
    --------------------------------------------------------------------------- */
 "use strict";
 
-const VERSION = "v3-2026-12-17";
+const VERSION = "v4-2026-12-17";
 const CACHE = "i27-agro-" + VERSION;
 
 const SHELL = [

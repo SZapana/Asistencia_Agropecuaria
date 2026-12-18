@@ -30,6 +30,7 @@
     pendBanner: "Los textos de este idioma aún no están revisados por un hablante nativo; se muestra el castellano marcado con ¹.",
     pendLegend: "¹ término pendiente de revisión con un hablante nativo.",
     navAria: "Navegación principal",
+    navTabAria: "Navegación inferior",
     navHome: "Inicio",
     navCalls: "Convocatorias",
     navReq: "Requisitos",
@@ -87,6 +88,10 @@
     heroMiniTitle: "Catálogo en el celular",
     heroMiniFuente: "Fuente oficial",
     heroMiniAbiertas: "Plazos abiertos",
+    statConvs: "Convocatorias oficiales",
+    statReq: "Requisitos en total",
+    statOpen: "Plazos abiertos",
+    statVersion: "Versión del catálogo",
     catTitle: "Catálogo en este celular",
     catVersion: "Versión {v}",
     catConvs: "{n} convocatorias",
@@ -101,6 +106,12 @@
     fileEmpty: "El archivo está vacío.",
     fileBig: "El archivo ocupa más de 512 KB. Use un catálogo más liviano.",
     s0view: "Ver convocatorias",
+
+    /* Banda final de inicio */
+    ctaKicker: "Empiece por una convocatoria",
+    ctaTitle: "Lleve su cartilla lista antes de salir",
+    ctaText: "Elija una convocatoria, marque lo que ya tiene y revise qué le falta. Todo queda guardado en este celular.",
+    ctaBtn: "Ver convocatorias",
 
     /* Actualización en línea */
     updateBtn: "Buscar actualización en línea",
@@ -569,7 +580,7 @@
       ? '<p class="upd-guardado">' + I27.html("updSaved", { fecha: I27.fechaHoraCorta(cat.actualizado) }) + '</p>'
       : "";
     return '<p class="upd-estado ' + tipo + '">' + I27.ico(ico) + '<span>' + texto + '</span></p>' + guardado +
-      '<button type="button" class="btn btn-bloque btn-sm" data-action="actualizar"' + (a.estado === "cargando" ? " disabled" : "") + '>' +
+      '<button type="button" class="btn btn-contorno btn-bloque btn-sm" data-action="actualizar"' + (a.estado === "cargando" ? " disabled" : "") + '>' +
       I27.ico("actualizar") + '<span>' + I27.html("btnUpdate") + '</span></button>';
   }
 
@@ -584,7 +595,7 @@
     let cuerpo = "";
     if (inst.disponible) {
       cuerpo = '<p class="instalar-nota">' + I27.html("instHow") + '</p>' +
-        '<button type="button" class="btn btn-amarillo btn-bloque" data-action="instalar">' + I27.ico("instalar") + '<span>' + I27.html("instBtn") + '</span></button>';
+        '<button type="button" class="btn btn-primario btn-bloque" data-action="instalar">' + I27.ico("instalar") + '<span>' + I27.html("instBtn") + '</span></button>';
     } else {
       let clave = "instMenu";
       if (location.protocol === "file:") clave = "instFile";
@@ -608,6 +619,7 @@
     const cat = I27.App.catalogo();
     const st = I27.App.estado();
     const n = cat.convocatorias.length;
+    const totalReq = cat.convocatorias.reduce(function (acum, c) { return acum + c.requisitos.length; }, 0);
     const abiertas = cat.convocatorias.filter(function (c) {
       const e = I27.estadoConv(c);
       return e === "abierta" || e === "cierra-hoy";
@@ -622,28 +634,25 @@
     return '<section class="pantalla pantalla-inicio" aria-labelledby="tInicio">' +
       '<div class="hero">' +
         '<div class="hero-intro">' +
-          '<p class="hero-sello">' + I27.ico("escudo") + I27.html("offBadge") + '</p>' +
-          '<p class="hero-kicker">' + I27.ico("destello") + I27.html("heroKicker") + '</p>' +
+          '<p class="hero-badge">' + I27.ico("escudo") + '<span>' + I27.html("offBadge") + '</span></p>' +
           '<h1 id="tInicio">' + I27.html("s0titleA") + ' <span class="resalte">' + I27.html("s0titleB") + '</span></h1>' +
           '<p class="hero-lead">' + I27.html("s0lead") + '</p>' +
           '<div class="hero-acciones">' +
-            '<button type="button" class="btn btn-amarillo btn-grande" id="btnScan" data-action="escanear">' + I27.ico("escaneo") + '<span>' + I27.html("s0scan") + '</span></button>' +
-            '<button type="button" class="btn btn-claro btn-grande" id="btnScanImg" data-action="escanear-imagen">' + I27.ico("imagen") + '<span>' + I27.html("s0scanImg") + '</span></button>' +
-            '<button type="button" class="btn btn-claro btn-grande" id="btnFile" data-action="archivo">' + I27.ico("archivo") + '<span>' + I27.html("s0file") + '</span></button>' +
+            '<button type="button" class="btn btn-primario btn-grande" id="btnScan" data-action="escanear">' + I27.ico("escaneo") + '<span>' + I27.html("s0scan") + '</span></button>' +
+            '<button type="button" class="btn btn-contorno btn-grande" id="btnScanImg" data-action="escanear-imagen">' + I27.ico("imagen") + '<span>' + I27.html("s0scanImg") + '</span></button>' +
+            '<button type="button" class="btn btn-contorno btn-grande" id="btnFile" data-action="archivo">' + I27.ico("archivo") + '<span>' + I27.html("s0file") + '</span></button>' +
           '</div>' +
           '<p class="hero-nota">' + I27.ico("info") + '<span>' + I27.html("s0scanNote") + '</span></p>' +
           '<div id="scanBox" class="scan-box" hidden>' +
             '<div class="scan-cuerpo">' +
               '<video id="qrVideo" class="scan-video" playsinline muted hidden aria-label="' + I27.escapar(I27.txt("scanVideoAria")) + '"></video>' +
               '<p class="scan-msg" id="scanMsg" role="status" aria-live="polite"></p>' +
-              '<button type="button" class="btn btn-sm" id="btnScanStop" data-action="detener-camara" hidden>' + I27.ico("camara") + '<span>' + I27.html("s0scanStop") + '</span></button>' +
+              '<button type="button" class="btn btn-contorno btn-sm" id="btnScanStop" data-action="detener-camara" hidden>' + I27.ico("camara") + '<span>' + I27.html("s0scanStop") + '</span></button>' +
             '</div>' +
           '</div>' +
           '<div id="importMsg" aria-live="polite"></div>' +
         '</div>' +
         '<div class="hero-arte" aria-hidden="true">' +
-          '<span class="hero-sol"></span>' +
-          '<span class="hero-sol-anillo"></span>' +
           '<figure class="hero-foto"><img src="img/hero-campo.webp" alt="" width="1400" height="932" decoding="async" fetchpriority="high"></figure>' +
           '<span class="hero-sticker">' + I27.ico("escudo") + '<span>' + I27.html("stickerOffline") + '</span></span>' +
           '<div class="hero-mini">' +
@@ -654,7 +663,13 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="franja-andina" aria-hidden="true"></div>' +
+
+      '<div class="franja-stats">' +
+        '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("agencia") + '</span><div><b>' + n + '</b><span class="stat-item-txt">' + I27.html("statConvs") + '</span></div></div>' +
+        '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("lista") + '</span><div><b>' + totalReq + '</b><span class="stat-item-txt">' + I27.html("statReq") + '</span></div></div>' +
+        '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("calendario") + '</span><div><b>' + abiertas + '</b><span class="stat-item-txt">' + I27.html("statOpen") + '</span></div></div>' +
+        '<div class="stat-item"><span class="stat-item-ico" aria-hidden="true">' + I27.ico("archivo") + '</span><div><b>v' + I27.escapar(cat.version) + '</b><span class="stat-item-txt">' + I27.html("statVersion") + '</span></div></div>' +
+      '</div>' +
 
       '<section class="bloque" aria-labelledby="tComo">' +
         '<div class="seccion-cab">' +
@@ -663,27 +678,40 @@
           '<p class="seccion-sub">' + I27.html("s0howSub") + '</p>' +
         '</div>' +
         '<ol class="pasos">' +
-          '<li class="paso"><span class="paso-n" aria-hidden="true">1</span><div class="paso-cuerpo"><h3>' + I27.html("s0how1t") + '</h3><p>' + I27.html("s0how1") + '</p></div><span class="paso-ico paso-ico--1" aria-hidden="true">' + I27.ico("escaneo") + '</span></li>' +
-          '<li class="paso"><span class="paso-n" aria-hidden="true">2</span><div class="paso-cuerpo"><h3>' + I27.html("s0how2t") + '</h3><p>' + I27.html("s0how2") + '</p></div><span class="paso-ico paso-ico--2" aria-hidden="true">' + I27.ico("imagen") + '</span></li>' +
-          '<li class="paso"><span class="paso-n" aria-hidden="true">3</span><div class="paso-cuerpo"><h3>' + I27.html("s0how3t") + '</h3><p>' + I27.html("s0how3") + '</p></div><span class="paso-ico paso-ico--3" aria-hidden="true">' + I27.ico("toque") + '</span></li>' +
+          '<li class="paso paso--1"><span class="paso-n" aria-hidden="true">1</span><div class="paso-cuerpo"><h3>' + I27.html("s0how1t") + '</h3><p>' + I27.html("s0how1") + '</p></div><span class="paso-ico" aria-hidden="true">' + I27.ico("escaneo") + '</span></li>' +
+          '<li class="paso paso--2"><span class="paso-n" aria-hidden="true">2</span><div class="paso-cuerpo"><h3>' + I27.html("s0how2t") + '</h3><p>' + I27.html("s0how2") + '</p></div><span class="paso-ico" aria-hidden="true">' + I27.ico("imagen") + '</span></li>' +
+          '<li class="paso paso--3"><span class="paso-n" aria-hidden="true">3</span><div class="paso-cuerpo"><h3>' + I27.html("s0how3t") + '</h3><p>' + I27.html("s0how3") + '</p></div><span class="paso-ico" aria-hidden="true">' + I27.ico("toque") + '</span></li>' +
         '</ol>' +
       '</section>' +
 
       '<div class="catalogo-tira">' +
-        '<span class="catalogo-ico" aria-hidden="true">' + I27.ico("archivo") + '</span>' +
-        '<div class="catalogo-txt">' +
-          '<p class="catalogo-kicker">' + I27.html("catTitle") + '</p>' +
-          '<p class="catalogo-titulo">' + pillCatalogo(cat) + nombreCat + '</p>' +
-          '<p class="catalogo-meta">' + I27.html("catVersion", { v: cat.version }) + ' · ' + I27.html("catConvs", { n: n }) + generado + actualizado + '</p>' +
+        '<div class="catalogo-info">' +
+          '<span class="catalogo-ico" aria-hidden="true">' + I27.ico("archivo") + '</span>' +
+          '<div class="catalogo-txt">' +
+            '<p class="catalogo-kicker">' + I27.html("catTitle") + '</p>' +
+            '<p class="catalogo-titulo">' + pillCatalogo(cat) + nombreCat + '</p>' +
+            '<p class="catalogo-meta">' + I27.html("catVersion", { v: cat.version }) + ' · ' + I27.html("catConvs", { n: n }) + generado + actualizado + '</p>' +
+          '</div>' +
         '</div>' +
-        '<div class="catalogo-acciones">' +
-          '<button type="button" class="btn btn-sm" data-action="actualizar">' + I27.ico("actualizar") + '<span>' + I27.html("updateBtn") + '</span></button>' +
-          '<a class="btn btn-sm" href="#/convocatorias">' + I27.html("s0view") + I27.ico("flecha") + '</a>' +
+        '<div class="catalogo-lado">' +
+          '<div class="catalogo-upd" data-actualizar-host>' + actualizacionHTML() + '</div>' +
+          '<a class="btn btn-contorno" href="#/convocatorias"><span>' + I27.html("s0view") + '</span>' + I27.ico("flecha") + '</a>' +
         '</div>' +
-        '<div class="catalogo-upd" data-actualizar-host>' + actualizacionHTML() + '</div>' +
       '</div>' +
       '<div class="instalar-host" data-instalar-host>' + instalarHTML() + '</div>' +
       '<p class="nota-pie nota-centro">' + I27.ico("info") + '<span>' + I27.html("s0foot") + '</span></p>' +
+
+      '<section class="cta-banda" aria-labelledby="tCta">' +
+        '<div class="cta-txt">' +
+          '<span class="cta-logo" aria-hidden="true">' + I27.ico("hoja") + '</span>' +
+          '<div>' +
+            '<p class="cta-kicker">' + I27.html("ctaKicker") + '</p>' +
+            '<h2 id="tCta">' + I27.html("ctaTitle") + '</h2>' +
+            '<p class="cta-lead">' + I27.html("ctaText") + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<a class="btn btn-blanco" href="#/convocatorias"><span>' + I27.html("ctaBtn") + '</span>' + I27.ico("flecha") + '</a>' +
+      '</section>' +
 
       '<footer class="creditos">' +
         '<p class="cred-titulo">' + I27.html("credTitle") + '</p>' +
@@ -737,8 +765,8 @@
           '<p class="conv-lugar">' + I27.ico("calendario") + '<span><b>' + I27.html("s1inicio") + ':</b> ' + I27.htmlDato(I27.fechaLarga(c.inicio)) + '</span></p>' +
           linkFuente(c) +
           '<div class="conv-acciones">' +
-            '<a class="btn btn-amarillo btn-sm" href="#/requisitos/' + id + '">' + I27.ico("check-cuadro") + '<span>' + I27.html("btnMark") + '</span></a>' +
-            '<a class="btn btn-sm" href="#/escuchar/' + id + '/notice">' + I27.ico("altavoz") + '<span>' + I27.html("btnListen") + '</span></a>' +
+            '<a class="btn btn-primario btn-sm" href="#/requisitos/' + id + '">' + I27.ico("check-cuadro") + '<span>' + I27.html("btnMark") + '</span></a>' +
+            '<a class="btn btn-contorno btn-sm" href="#/escuchar/' + id + '/notice">' + I27.ico("altavoz") + '<span>' + I27.html("btnListen") + '</span></a>' +
           '</div>' +
         '</div>' +
         '</article>';
@@ -758,7 +786,7 @@
       aviso +
       '<div class="pila pila-conv">' + cards + '</div>' +
       '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s1footer") + '</span></p>' +
-      '<p class="fila-volver"><a class="btn btn-sm" href="#/inicio">' + I27.ico("atras") + I27.html("s0more") + '</a></p>' +
+      '<p class="fila-volver"><a class="btn btn-contorno btn-sm" href="#/inicio">' + I27.ico("atras") + I27.html("s0more") + '</a></p>' +
       '</section>';
   }
 
@@ -788,7 +816,7 @@
     }).join("");
 
     return '<section class="pantalla" aria-labelledby="tReq">' +
-      '<p class="fila-volver"><a class="btn btn-sm" href="#/convocatorias">' + I27.ico("atras") + I27.html("backCalls") + '</a></p>' +
+      '<p class="fila-volver"><a class="btn btn-contorno btn-sm" href="#/convocatorias">' + I27.ico("atras") + I27.html("backCalls") + '</a></p>' +
       '<div class="detalle-cabecera">' +
         '<div class="detalle-info">' +
           '<div class="detalle-top">' +
@@ -823,8 +851,8 @@
         '</section>' +
         '<aside class="detalle-lado">' +
           '<div class="lado-caja">' +
-            '<a class="btn btn-turquesa btn-bloque" href="#/escuchar/' + id + '/list">' + I27.ico("altavoz") + '<span>' + I27.html("btnListenList") + '</span></a>' +
-            '<a class="btn btn-amarillo btn-bloque" href="#/cartilla/' + id + '">' + I27.ico("imprimir") + '<span>' + I27.html("btnCartilla") + '</span></a>' +
+            '<a class="btn btn-blanco btn-bloque" href="#/escuchar/' + id + '/list">' + I27.ico("altavoz") + '<span>' + I27.html("btnListenList") + '</span></a>' +
+            '<a class="btn btn-linea-clara btn-bloque" href="#/cartilla/' + id + '">' + I27.ico("imprimir") + '<span>' + I27.html("btnCartilla") + '</span></a>' +
           '</div>' +
           '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s2note") + '</span></p>' +
         '</aside>' +
@@ -847,7 +875,7 @@
     }).join("");
 
     return '<section class="pantalla" aria-labelledby="tEsc">' +
-      '<p class="fila-volver"><a class="btn btn-sm" href="#/requisitos/' + id + '">' + I27.ico("atras") + I27.html("backReq") + '</a></p>' +
+      '<p class="fila-volver"><a class="btn btn-contorno btn-sm" href="#/requisitos/' + id + '">' + I27.ico("atras") + I27.html("backReq") + '</a></p>' +
       '<div class="pagina-cab">' +
         '<div><p class="kicker">' + I27.html("s3kicker") + '</p>' +
         '<h1 id="tEsc">' + I27.html("s3t") + '</h1></div>' +
@@ -875,7 +903,7 @@
             '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 / 0:00"><i id="pBar"></i></div>' +
           '<p class="tiempo" id="pTime">0:00 / 0:00</p>' +
           '<div class="rep-botones">' +
-            '<button type="button" class="btn btn-amarillo btn-play" id="btnPlay" data-action="reproducir" aria-pressed="false">' +
+            '<button type="button" class="btn btn-play" id="btnPlay" data-action="reproducir" aria-pressed="false">' +
               I27.ico("play") + '<span id="btnPlayTxt">' + I27.html("play") + '</span></button>' +
             '<button type="button" class="btn btn-reiniciar" id="btnRestart" data-action="reiniciar">' + I27.ico("reiniciar") + '<span>' + I27.html("restart") + '</span></button>' +
           '</div>' +
@@ -894,8 +922,8 @@
             '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s3note") + '</span></p>' +
           '</div>' +
           '<div class="escuchar-acciones">' +
-            '<a class="btn btn-sm" href="#/requisitos/' + id + '">' + I27.ico("check-cuadro") + '<span>' + I27.html("btnMark") + '</span></a>' +
-            '<a class="btn btn-amarillo btn-sm" href="#/cartilla/' + id + '">' + I27.ico("imprimir") + '<span>' + I27.html("btnCartilla") + '</span></a>' +
+            '<a class="btn btn-primario btn-sm" href="#/requisitos/' + id + '">' + I27.ico("check-cuadro") + '<span>' + I27.html("btnMark") + '</span></a>' +
+            '<a class="btn btn-contorno btn-sm" href="#/cartilla/' + id + '">' + I27.ico("imprimir") + '<span>' + I27.html("btnCartilla") + '</span></a>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -907,23 +935,22 @@
      ====================================================================== */
   function vistaCartilla(convId) {
     const conv = I27.App.conv(convId);
-    const cat = I27.App.catalogo();
     const id = idUrl(conv.id);
     const avisoIdioma = idioma() === "es" ? "" :
       '<p class="mensaje warn">' + I27.ico("info") + '<span>' + I27.html("s4langNote") + '</span></p>';
     return '<section class="pantalla" aria-labelledby="tCart">' +
-      '<p class="fila-volver"><a class="btn btn-sm" href="#/requisitos/' + id + '">' + I27.ico("atras") + I27.html("backReq") + '</a></p>' +
+      '<p class="fila-volver"><a class="btn btn-contorno btn-sm" href="#/requisitos/' + id + '">' + I27.ico("atras") + I27.html("backReq") + '</a></p>' +
       '<div class="pagina-cab"><div><p class="kicker">' + I27.html("s4kicker") + '</p>' +
       '<h1 id="tCart">' + I27.html("s4t") + '</h1></div></div>' +
       '<p class="entradilla">' + I27.html("s4lead") + '</p>' + avisoIdioma +
       '<div class="cartilla-grid">' +
         '<div class="cartilla-preview">' +
           '<h2 class="subtitulo" id="tPrev">' + I27.html("s4preview") + '</h2>' +
-          '<div class="hoja-previa" role="region" aria-labelledby="tPrev">' + hojaHTML(conv, cat) + '</div>' +
+          '<div class="hoja-previa" role="region" aria-labelledby="tPrev">' + hojaHTML(conv) + '</div>' +
         '</div>' +
         '<aside class="cartilla-lado">' +
           '<div class="cartilla-caja">' +
-            '<button type="button" class="btn btn-amarillo btn-bloque btn-grande" data-action="imprimir">' + I27.ico("imprimir") + '<span>' + I27.html("s4print") + '</span></button>' +
+            '<button type="button" class="btn btn-primario btn-bloque btn-grande" data-action="imprimir">' + I27.ico("imprimir") + '<span>' + I27.html("s4print") + '</span></button>' +
             '<p class="nota-pie">' + I27.ico("info") + '<span>' + I27.html("s4printHint") + '</span></p>' +
           '</div>' +
           '<div class="cartilla-incluye">' +
@@ -974,7 +1001,7 @@
         pie = '<div class="faltan-caja">' +
           '<p>' + I27.ico("alerta") + '<span><b>' + I27.html(clave, { n: faltan.length }) + '</b> ' +
           faltan.map(function (r) { return I27.htmlDato(r.nombre); }).join(", ") + '</span></p>' +
-          '<a class="btn btn-sm" href="#/requisitos/' + id + '">' + I27.html(marcados.length ? "s5btnComplete" : "s5btnStart") + I27.ico("flecha") + '</a>' +
+          '<a class="btn btn-contorno btn-sm" href="#/requisitos/' + id + '">' + I27.html(marcados.length ? "s5btnComplete" : "s5btnStart") + I27.ico("flecha") + '</a>' +
           '</div>';
       }
 
@@ -995,7 +1022,7 @@
     const vacio = totalOk === 0
       ? '<div class="vacio"><span class="vacio-ico" aria-hidden="true">' + I27.ico("cartilla") + '</span>' +
         '<h3>' + I27.html("s5empty") + '</h3><p>' + I27.html("s5emptySub") + '</p>' +
-        '<a class="btn btn-amarillo" href="#/convocatorias">' + I27.ico("lista") + '<span>' + I27.html("btnMark") + '</span></a></div>'
+        '<a class="btn btn-primario" href="#/convocatorias">' + I27.ico("lista") + '<span>' + I27.html("btnMark") + '</span></a></div>'
       : '';
 
     return '<section class="pantalla" aria-labelledby="tAvance">' +
@@ -1030,8 +1057,8 @@
             '<div class="upd-caja" data-actualizar-host>' + actualizacionHTML() + '</div>' +
             '<div class="share-caja">' +
               '<h3 class="share-tit">' + I27.html("shareTitle") + '</h3>' +
-              '<button type="button" class="btn btn-amarillo btn-bloque" data-action="compartir">' + I27.ico("compartir") + '<span>' + I27.html("btnShare") + '</span></button>' +
-              '<button type="button" class="btn btn-bloque" data-action="descargar">' + I27.ico("descargar") + '<span>' + I27.html("btnDownload") + '</span></button>' +
+              '<button type="button" class="btn btn-primario btn-bloque" data-action="compartir">' + I27.ico("compartir") + '<span>' + I27.html("btnShare") + '</span></button>' +
+              '<button type="button" class="btn btn-contorno btn-bloque" data-action="descargar">' + I27.ico("descargar") + '<span>' + I27.html("btnDownload") + '</span></button>' +
               '<p class="share-nota">' + I27.html("shareNote") + '</p>' +
             '</div>' +
           '</section>' +

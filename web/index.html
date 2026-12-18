@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Asistencia Agropecuaria · I27</title>
-  <meta name="description" content="Asistencia Agropecuaria: convocatorias, requisitos, aviso hablado y cartilla para imprimir. Funciona sin conexión y sin escribir nada.">
-  <meta name="theme-color" content="#17123F">
+  <meta name="description" content="Asistencia Agropecuaria: convocatorias oficiales, requisitos, aviso hablado y cartilla para imprimir. Funciona sin conexión y sin escribir nada.">
+  <meta name="theme-color" content="#0C4A38">
+  <meta name="color-scheme" content="light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Agro I27">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,10 +26,10 @@
         <div class="cab-fila">
           <a class="marca" href="#/inicio">
             <span class="marca-sello" aria-hidden="true">
-              <svg viewBox="0 0 44 44" focusable="false">
-                <rect x="1.6" y="1.6" width="40.8" height="40.8" rx="13" fill="#FFC83D" stroke="#17123F" stroke-width="2.6"/>
-                <path d="M11.5 22.5l7.6 7.6L32.5 13" fill="none" stroke="#17123F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="32.2" cy="30.4" r="3.1" fill="#0A756B"/>
+              <svg viewBox="0 0 44 44" focusable="false" aria-hidden="true">
+                <path d="M22 37c0-9 .4-15 1.2-21" fill="none" stroke="#0C4A38" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M22.4 20.6C22.4 12.3 16 5.8 7.6 5.8c0 8.3 6.4 14.8 14.8 14.8z" fill="#1E7A5A"/>
+                <path d="M23.8 20c0-7.6 6.1-13.7 13.7-13.7 0 7.6-6.1 13.7-13.7 13.7z" fill="#7FC6A4"/>
               </svg>
             </span>
             <span class="marca-txt">
@@ -57,7 +58,7 @@
       </div>
     </header>
 
-    <div class="pend-banner" id="pendBanner" role="status" hidden>
+    <div class="pend-banner" id="pendBanner" role="region" aria-label="Aviso de idioma" hidden>
       <p><span class="pend-sup" aria-hidden="true">¹</span> <span id="pendTexto"></span></p>
     </div>
 
@@ -67,7 +68,7 @@
       </noscript>
     </main>
 
-    <nav class="tabbar" data-t-aria="navAria" aria-label="Navegación principal">
+    <nav class="tabbar" data-t-aria="navTabAria" aria-label="Navegación inferior">
       <a href="#/convocatorias" data-tab="convocatorias">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
         <span data-t="navCalls">Convocatorias</span>

@@ -110,9 +110,9 @@ Códigos del catálogo oficial: `eemri-2026`, `procompite-puno-2026`, `becas-pse
 ### PWA
 
 - `manifest.webmanifest`: `name` «Asistencia Agropecuaria», `short_name` «Agro I27»,
-  `start_url` `./index.html`, `scope` `./`, `display` `standalone`, colores `#17123F` y `#F2F0FA`,
+  `start_url` `./index.html`, `scope` `./`, `display` `standalone`, colores `#0C4A38` y `#F6F6F0`,
   iconos PNG 192 y 512, más máscara 512.
-- `sw.js` (versión `v3-2026-12-17`): precarga el armazón (HTML, CSS, JS, fuentes, fotos, iconos,
+- `sw.js` (versión `v4-2026-12-17`): precarga el armazón (HTML, CSS, JS, fuentes, fotos, iconos,
   `js/vendor/jsQR.js` y `datos/catalogo.json`); navegación «red primero» con respaldo en
   `index.html`; recursos del mismo origen «caché primero»; limpia cachés `i27-*` anteriores.
   **Al cambiar archivos del armazón, suba `VERSION` en `sw.js`** para renovar la caché.
@@ -139,10 +139,10 @@ marcador «¹» y `<html lang="es">` se mantiene a propósito. No se inventan pa
 ```
 web/
 ├── index.html                  Marco común: cabecera, selector de idioma, contenido, barra móvil e iconos
-├── estilos.css                 Sistema visual «Sol y tierra», responsive, foco, movimiento reducido e impresión
+├── estilos.css                 Sistema visual «Campo claro», responsive, foco, movimiento reducido e impresión
 ├── manifest.webmanifest        Manifest de la PWA
 ├── sw.js                       Service worker (armazón sin conexión, versión de caché)
-├── favicon.svg                 Sello amarillo con palomita sobre tinta índigo
+├── favicon.svg                 Hoja verde bosque con dos hojas (menta y verde claro)
 ├── iconos/
 │   ├── icon-192.png            Icono de la app (192)
 │   ├── icon-512.png            Icono de la app (512)
@@ -229,18 +229,19 @@ El archivo se valida antes de reemplazar el catálogo (máximo 512 KB, UTF-8). E
 
 ## Diseño y accesibilidad
 
-- **Sistema visual «Sol y tierra»:** tinta índigo (`#17123F`), fondo lavanda (`#F2F0FA`), tarjetas
-  blancas con borde de 2 px y sombra dura; amarillo sol (`#FFC83D`) para acciones y plazos;
-  turquesa (`#0A756B` / `#19C3AE`) para enlaces y lo completado; coral (`#FF7A59` / `#C9462C`)
-  para lo que falta. Radios de 16 a 28 px.
+- **Sistema visual «Campo claro»:** fondo crema (`#F6F6F0`) con halos suaves de menta y arena,
+  tarjetas blancas con radios de 24 a 28 px y sombras suaves; verde bosque (`#0C4A38` / `#093B2D`)
+  para botones principales, bandas y cabecera; verde (`#167A58`) para resaltes; menta (`#E6F1E9`) y
+  arena (`#F7F0E2`) en fondos, chips y etiquetas; tinta (`#14201A`) y verde grisáceo (`#4B5B52`)
+  en el texto. Botones, chips y estados en forma de píldora; fotos en marcos orgánicos.
 - **Tipografías locales:** Bricolage Grotesque (títulos y cifras) y Manrope 400–800 (texto), en
   `fuentes/`. La cartilla usa la misma pareja.
-- **Toque y tamaño:** cuerpo 18 px; botones principales de 56–64 px; filas de requisitos de 74 px;
-  pestañas inferiores de 62 px; todos los controles visibles miden 48 px o más.
+- **Toque y tamaño:** cuerpo 17 px; botones de 48 a 54 px de alto; filas de requisitos de 62 px
+  como mínimo; pestañas inferiores de 56 px; todos los controles visibles miden 48 × 48 px o más.
 - **Doble codificación:** cada estado usa color + icono + palabra, y el plazo se muestra con día,
   fechas completas y días restantes.
 - **Responsive:** una columna en móvil, sin scroll horizontal desde 320 px; navegación superior
-  desde 900 px y barra inferior de cuatro pestañas por debajo.
+  desde 960 px y barra inferior de cuatro pestañas por debajo.
 - **Foco visible** y `prefers-reduced-motion`; al cambiar de vista el foco pasa a `#contenido` y
   la pestaña o enlace activo lleva `aria-current="page"`.
 - **Impresión:** `@media print` imprime solo `#printRoot .hoja`, en A4 y en **una página**, sin
@@ -269,8 +270,8 @@ El archivo se valida antes de reemplazar el catálogo (máximo 512 KB, UTF-8). E
 
 ## Verificación
 
-- **Edge + Playwright (17 dic 2026):** siete rutas a 320, 390 y 1366 px sin errores de consola
-  ni scroll horizontal; todos los controles visibles ≥ 48 px; **axe-core 4.14.1 con 0
+- **Edge + Playwright (17 dic 2026):** nueve rutas a 320 px y ocho a 1366 px sin errores de
+  consola ni scroll horizontal; todos los controles visibles ≥ 48 × 48 px; **axe-core 4.14.1 con 0
   violaciones** en las vistas probadas (inicio, convocatorias, requisitos, escuchar, cartilla,
   mi avance y agencia, en 320 y 1366 px).
 - **Funciones:** marcas persistentes, resumen y chip; bitácora limitada a 12; descargar/copiar/

@@ -1,4 +1,4 @@
-/* I27 · Iconos SVG propios (trazo redondo, sin emojis) */
+/* I27 · Iconos SVG propios (trazo redondo, sin emojis) y marca de la app */
 (function () {
   "use strict";
   const I27 = (window.I27 = window.I27 || {});
@@ -42,7 +42,8 @@
     "fuente": '<path d="M13 5h6v6"/><path d="M19 5l-8 8"/><path d="M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/>',
     "copiar": '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     "descargar": '<path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/>',
-    "imagen": '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.8" cy="9.8" r="1.5"/><path d="M4.8 17l4.6-4.4 3.3 3.1 2.5-2.2 4 3.7"/>'
+    "imagen": '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.8" cy="9.8" r="1.5"/><path d="M4.8 17l4.6-4.4 3.3 3.1 2.5-2.2 4 3.7"/>',
+    "brote": '<path d="M12 21v-8"/><path d="M12 13C12 8.6 8.4 5 4 5c0 4.4 3.6 8 8 8z"/><path d="M12 13c0-4 3.3-7.2 7.3-7.2C19.3 9.8 16 13 12 13z"/>'
   };
 
   I27.ico = function (nombre, extra) {
@@ -50,13 +51,14 @@
     return '<svg class="ico' + (extra ? " " + extra : "") + '" data-ico="' + nombre + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + cuerpo + "</svg>";
   };
 
-  /** Marca de la app (sello amarillo con palomita y punto turquesa). */
+  /** Marca de la app: brote de dos hojas (verde profundo y menta) sobre fondo claro. */
+  I27.LOGO_SVG = '<svg viewBox="0 0 44 44" focusable="false" aria-hidden="true">' +
+    '<path d="M22 37c0-9 .4-15 1.2-21" fill="none" stroke="#0C4A38" stroke-width="2.8" stroke-linecap="round"/>' +
+    '<path d="M22.4 20.6C22.4 12.3 16 5.8 7.6 5.8c0 8.3 6.4 14.8 14.8 14.8z" fill="#1E7A5A"/>' +
+    '<path d="M23.8 20c0-7.6 6.1-13.7 13.7-13.7 0 7.6-6.1 13.7-13.7 13.7z" fill="#7FC6A4"/>' +
+    '</svg>';
+
   I27.logoHTML = function (clase) {
-    return '<span class="marca-sello' + (clase ? " " + clase : "") + '" aria-hidden="true">' +
-      '<svg viewBox="0 0 44 44" focusable="false">' +
-      '<rect x="1.6" y="1.6" width="40.8" height="40.8" rx="13" fill="#FFC83D" stroke="#17123F" stroke-width="2.6"/>' +
-      '<path d="M11.5 22.5l7.6 7.6L32.5 13" fill="none" stroke="#17123F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="32.2" cy="30.4" r="3.1" fill="#0A756B"/>' +
-      '</svg></span>';
+    return '<span class="marca-sello' + (clase ? " " + clase : "") + '" aria-hidden="true">' + I27.LOGO_SVG + '</span>';
   };
 })();
